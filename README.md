@@ -1,35 +1,44 @@
 # Zentraly for Home Assistant
 
-Local integration for Zentraly thermostats, gateways and child devices. Communication uses the separately published [zentraly Python library](https://github.com/zentralySAU/zentraly-python), currently pinned to 0.4.1.
+Control supported thermostats, boiler modules, a radiator, smart plugs, switches and gateways from [Zentraly](https://zentraly.com). Zentraly manufactures smart-home devices for heating, lighting and electrical control.
 
-## Status
+The integration communicates locally over WebSocket using the open-source [zentraly Python library](https://github.com/zentralySAU/zentraly-python), pinned to **0.4.1**. Home Assistant does not use a Zentraly cloud account to control the devices. Initial device provisioning and the device password are managed in the Zentraly app.
 
-Marketplace migration in progress. No stable integration release has been published yet. The automated suite passes against Home Assistant 2026.12.0. Physical-device and Marketplace installation validation are still required before release. The integration version is independent of the Python library version.
+## Status and compatibility
 
-The complete integration and its tests were imported from the Core fork at `72e5607554b81764a1ea096f9482690c82053356`. This repository is the new development location. It includes binary sensor, button, climate, number, select, sensor and switch platforms, with model-dependent support and gateway/child routing.
+Marketplace migration is in progress. The **0.1.0b1 prerelease** is the first Marketplace installation candidate; it is not a stable release. Catalog inclusion and physical-device validation are pending. The supported automated baseline is **Home Assistant 2026.12.0**, Python 3.14.2 or newer. The integration version is independent of the Python library version.
 
-## Installation and setup
+The complete integration and 391 tests were imported from the Core development fork. All seven platforms are retained: binary sensor, button, climate, number, select, sensor and switch. Support depends on the model. The integration is maintained by zentralySAU and is a community/custom integration, not an integration shipped or certified by Home Assistant.
 
-Once a release is available, add `zentralySAU/zentraly-homeassistant` to Home Assistant Marketplace as an **Integration**, install it, and add **Zentraly** under Settings > Devices & services. Catalog submission is tracked separately from installation by repository URL.
+## Install and configure
 
-Direct devices support Zeroconf discovery or manual IPv4 setup with device ID and password. Passwords have exactly six ASCII letters/digits and are normalized to uppercase. The local connection uses port 80. Gateway children are added by selecting a compatible configured parent and supplying the child's identifiers; they share the parent's connection. Zeroconf behavior after Marketplace installation still needs physical verification.
+Read the [installation and removal guide](docs/installation.md) for prerequisites, Marketplace installation, discovery, manual IP setup, child devices, password recovery, IP changes and removal.
 
-Use the integration's Reconfigure action to change a parent's IPv4 address. The new address is checked against its MAC before saving. Existing child relationships are retained. Protocol-based verification of the device ID is a separate pending improvement.
+<!-- ha-marketplace:exclude-start -->
+Add this repository as an **Integration** in Home Assistant Marketplace and enable prereleases to select **0.1.0b1**:
 
-## Updates and removal
+[Open Zentraly in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=zentralySAU&repository=zentraly-homeassistant&category=integration)
 
-Install released updates through Marketplace and restart Home Assistant when requested. To remove the integration, delete its configured entries in Devices & services, then remove the repository installation from Marketplace and restart when requested. Back up the configuration before changing from an existing Core development installation; do not run both copies of the `zentraly` domain together.
+After installation, add **Zentraly** from **Settings > Devices & services > Add integration**.
+<!-- ha-marketplace:exclude-end -->
 
-## Documentation and support
+## Supported devices and operation
 
-The imported [complete Core reference](docs/core-reference.md) contains the model and feature inventory and is retained for migration. Marketplace-specific user documentation is still being finalized. Report reproducible problems in this repository's [issues](https://github.com/zentralySAU/zentraly-homeassistant/issues); remove passwords and identifying network/device information from logs before sharing them.
+- [Supported models, parent/child combinations and features](docs/devices.md).
+- [State updates, actions, limitations and troubleshooting](docs/operation.md).
+- [Internal Bronze quality audit](docs/bronze-audit.md) and [quality policy](docs/quality.md).
+- [Developer setup and isolated stable-HA testing](docs/testing.md).
+
+## Support
+
+Report problems in this repository's [issue tracker](https://github.com/zentralySAU/zentraly-homeassistant/issues). Include HA/integration/library versions, device model, setup method and reproduction steps. Remove passwords and private network/device identifiers from logs before sharing them. See the [troubleshooting guide](docs/operation.md#troubleshooting) first.
 
 ## Development
 
-Use Python 3.14 and an isolated environment (`UV_PROJECT_ENVIRONMENT=.venv uv sync --locked`), then `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy custom_components/zentraly`, and `uv run pylint custom_components/zentraly`. Run all local hooks with `uv run prek run --all-files`.
+Use `script/setup` to prepare an isolated `.venv`; it prevents this multi-checkout workspace from reusing the Core environment. Run `UV_PROJECT_ENVIRONMENT=.venv uv run --no-sync pytest` and `UV_PROJECT_ENVIRONMENT=.venv uv run --no-sync prek run --all-files`.
 
-The [quality baseline](docs/quality.md) preserves Bronze as an internal minimum, without claiming an official custom-integration tier. HACS and hassfest validation run in GitHub Actions. Physical-device tests and catalog admission are tracked in the repository issues.
+The quality workflow enforces the full test suite, overall coverage of at least 90%, complete configuration-flow statement/branch coverage and strict mypy. HACS and hassfest run separately without ignored checks. Bronze is our minimum internal baseline; custom integrations do not receive an official Bronze tier.
 
 ## License
 
-Apache-2.0. The integration retains code originating in the Zentraly development fork of Home Assistant Core; see [LICENSE](LICENSE).
+Apache-2.0. This integration retains code developed in the Zentraly fork of Home Assistant Core. See [LICENSE](LICENSE).

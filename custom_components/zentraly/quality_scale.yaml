@@ -6,7 +6,9 @@ rules:
 
   appropriate-polling: done
 
-  brands: done
+  brands:
+    status: done
+    comment: Custom-integration brand images are bundled locally and validated by the Marketplace tooling.
 
   common-modules: done
 

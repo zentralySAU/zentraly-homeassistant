@@ -4,7 +4,7 @@ Zentraly uses the Home Assistant Bronze rules as its minimum internal quality ba
 
 Every change must preserve device behavior, independent platform support, gateway/child routing and endpoint isolation. Keep the complete test suite and 100% statement/branch coverage for the configuration flow. Overall coverage must not fall below 90%.
 
-Before a stable release, confirm every applicable Bronze rule against the published documentation and packaged integration. Exceptions require an explicit reason. Higher-tier completed rules should be preserved. Legacy `done` entries are a starting inventory, not a substitute for the Marketplace audit.
+The [Bronze audit](bronze-audit.md) checks every applicable rule against the packaged integration and public guides. Before each stable release, confirm that this evidence remains valid. Exceptions require an explicit reason. Higher-tier completed rules should be preserved. Legacy `done` entries are a starting inventory, not a substitute for the Marketplace audit.
 
 Run tests, Ruff, mypy, pylint, pre-commit, hassfest and HACS validation. Do not ignore HACS checks to obtain catalog admission. Test real discovery separately before declaring physical-device compatibility verified.
 
@@ -13,3 +13,5 @@ For this multi-checkout workspace, explicitly set `UV_PROJECT_ENVIRONMENT=.venv`
 Migration check (2026-12-04): all 391 imported tests pass against the published HA 2026.12.0 wheel in an isolated environment. Total coverage is 93.35%, with complete statement and branch coverage for config flow, coordinator and shared entity. Device behavior has not been revalidated on physical hardware for this package.
 
 Strict mypy is enabled in pyproject.toml and enforced by the same local/CI hooks. Initial GitHub HACS, hassfest and quality workflows also passed.
+
+The quality workflow also checks the internal Bronze artifacts and standalone documentation links using `scripts/check_quality_baseline.py`. Physical validation and actual Marketplace installation remain independent release gates.
