@@ -50,7 +50,7 @@ To check configuration without starting the server:
 
 ## Run the user interface
 
-Both configurations use **port 8124**, so run only one at a time. From the saved VS Code workspace use **Run Task > Zentraly: HA estable desarrollo** or **Zentraly: HA estable Marketplace**. Alternatively:
+Both configurations use **port 8124**, so run only one at a time. The launcher supplies HA's native `SETUP_PORT=8124` bootstrap setting instead of a YAML HTTP change requiring confirmation. An existing HTTP configuration stored by HA still takes precedence; manage later address changes through HA's own interface. From the saved VS Code workspace use **Run Task > Zentraly: HA estable desarrollo** or **Zentraly: HA estable Marketplace**. Alternatively:
 
 ```bash
 .venv/bin/python3 scripts/stable_lab.py run --mode development
@@ -58,7 +58,7 @@ Both configurations use **port 8124**, so run only one at a time. From the saved
 .venv/bin/python3 scripts/stable_lab.py run --mode marketplace
 ```
 
-Open `http://localhost:8124`, or forward port 8124 when VS Code runs remotely. Complete onboarding independently for each configuration. Stop the server with Ctrl+C.
+Open `http://localhost:8124`, or forward port 8124 when VS Code runs remotely. Complete onboarding independently for each configuration. Stop the server with Ctrl+C. The launcher restarts HA when it exits with its restart-request code (100); other failures are surfaced instead of retried.
 
 Before connecting physical devices, stop any other HA instance controlling the same devices, including the old Core server. Different HTTP ports do not prevent simultaneous connections to a physical gateway. The setup and verify commands do not start a persistent server or control devices.
 

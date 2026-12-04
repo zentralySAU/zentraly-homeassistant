@@ -9,13 +9,11 @@ import sys
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 HA_VERSION = "2026.12.0"
+RESTART_EXIT_CODE = 100
 CONFIGURATION = """homeassistant:
   name: Zentraly stable test
 
 default_config:
-
-http:
-  server_port: 8124
 """
 
 
@@ -23,6 +21,8 @@ def environment(lab: Path) -> dict[str, str]:
     """Keep uv away from the shared Core environment."""
     result = dict(os.environ)
     result.pop("VIRTUAL_ENV", None)
+    result.pop("PYTHONASYNCIODEBUG", None)
+    result["SETUP_PORT"] = "8124"
     result["UV_PROJECT_ENVIRONMENT"] = str(lab / ".venv")
     return result
 
@@ -130,11 +130,17 @@ def main() -> None:
         if args.action == "check":
             command.extend(("--script", "check_config"))
         command.extend(("--config", str(lab / f"config-{args.mode}")))
-        subprocess.run(command, check=True, cwd=lab, env=environment(lab))
+        while True:
+            result = subprocess.run(command, check=False, cwd=lab, env=environment(lab))
+            if args.action != "run" or result.returncode != RESTART_EXIT_CODE:
+                result.check_returncode()
+                break
 
 
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        sys.exit(130)
     except (RuntimeError, subprocess.CalledProcessError) as err:
         sys.exit(str(err))
