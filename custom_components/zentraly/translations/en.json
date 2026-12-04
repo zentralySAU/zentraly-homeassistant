@@ -1,0 +1,401 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured",
+            "child_added": "The Zentraly child device was added successfully.",
+            "child_unavailable": "The child device is no longer configured.",
+            "entry_not_loaded": "The parent Zentraly device is not currently loaded.",
+            "max_children": "This Zentraly device has reached the maximum number of child devices.",
+            "no_available_parents": "No configured Zentraly devices can currently accept a child. The parent must be loaded, support child devices, and have available capacity.",
+            "no_parents_configured": "No Zentraly parent devices are configured.",
+            "parent_unavailable": "The selected parent is no longer available. Start again and select an available parent.",
+            "reauth_successful": "Reauthentication was successful.",
+            "unsupported_device": "This Zentraly device is not supported.",
+            "unsupported_parent": "This Zentraly device does not support child devices.",
+            "wrong_device": "The device does not match the configured Zentraly device.",
+            "zeroconf_only": "Zentraly devices can only be added after being discovered on the local network."
+        },
+        "error": {
+            "already_configured": "This device is already configured.",
+            "cannot_connect": "Failed to connect",
+            "invalid_area": "This area no longer exists. Select another area or clear the selection.",
+            "invalid_auth": "Invalid authentication",
+            "invalid_device": "The child device did not return a valid response.",
+            "invalid_host": "Invalid hostname or IP address",
+            "invalid_mac": "The MAC address is invalid.",
+            "invalid_password_format": "The password must contain exactly 6 letters or digits (A\u2013Z, a\u2013z, 0\u20139).",
+            "parent_unavailable": "The selected parent is no longer available. Select another parent.",
+            "unknown": "Unexpected error.",
+            "unsupported_child": "This device model cannot be added as a child of the selected Zentraly device.",
+            "unsupported_device": "This Zentraly device is not supported.",
+            "wrong_device": "The device at this address does not match the configured device."
+        },
+        "flow_title": "{name}",
+        "step": {
+            "auth": {
+                "data": {
+                    "password": "Password"
+                },
+                "data_description": {
+                    "password": "The 6-character device password, containing only letters and digits. Letters are converted to uppercase."
+                },
+                "description": "Enter the password for the Zentraly device.",
+                "title": "Authentication"
+            },
+            "child": {
+                "data": {
+                    "device_id": "Device ID",
+                    "mac": "MAC address"
+                },
+                "data_description": {
+                    "device_id": "The Zentraly device ID of the child device.",
+                    "mac": "The MAC address of the child device."
+                },
+                "description": "Enter the device ID and MAC address of the child to add to {parent}.",
+                "title": "Add Zentraly child device"
+            },
+            "child_details": {
+                "data": {
+                    "area_id": "Area",
+                    "name": "Device name"
+                },
+                "data_description": {
+                    "area_id": "",
+                    "name": ""
+                },
+                "submit": "Finish",
+                "title": "Name and assign"
+            },
+            "manual": {
+                "data": {
+                    "device_id": "Device ID",
+                    "host": "Host",
+                    "password": "Password"
+                },
+                "data_description": {
+                    "device_id": "The device ID printed on the Zentraly device.",
+                    "host": "The IPv4 address of the Zentraly device.",
+                    "password": "The 6-character device password, containing only letters and digits. Letters are converted to uppercase."
+                },
+                "description": "Enter the connection details for your Zentraly device."
+            },
+            "parent": {
+                "data": {
+                    "parent": "Parent device"
+                },
+                "data_description": {
+                    "parent": "The Zentraly device through which the child communicates."
+                },
+                "description": "Select the parent device.",
+                "title": "Add Zentraly child device"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The IPv4 address of the configured Zentraly device."
+                },
+                "description": "Enter the new IPv4 address. The current device credentials will be used to verify its identity.",
+                "title": "Change device IP address"
+            },
+            "user": {
+                "menu_options": {
+                    "manual": "Add a device by IP address",
+                    "parent": "Add a child device"
+                }
+            }
+        }
+    },
+    "config_subentries": {
+        "device": {
+            "abort": {
+                "child_added": "The Zentraly child device was added successfully.",
+                "child_unavailable": "The child device is no longer configured.",
+                "entry_not_loaded": "The parent Zentraly device is not currently loaded.",
+                "max_children": "This Zentraly device has reached the maximum number of child devices.",
+                "parent_unavailable": "The selected parent is no longer available. Start again and select an available parent.",
+                "unsupported_parent": "This Zentraly device does not support child devices."
+            },
+            "entry_type": "Device",
+            "error": {
+                "already_configured": "This device is already configured.",
+                "cannot_connect": "Unable to communicate with the child device.",
+                "invalid_area": "This area no longer exists. Select another area or clear the selection.",
+                "invalid_device": "The child device did not return a valid response.",
+                "invalid_mac": "The MAC address is invalid.",
+                "unsupported_child": "This device model cannot be added as a child of the selected Zentraly device.",
+                "unsupported_device": "This Zentraly device model is not supported."
+            },
+            "initiate_flow": {
+                "user": "Add device"
+            },
+            "step": {
+                "child_details": {
+                    "data": {
+                        "area_id": "Area",
+                        "name": "Device name"
+                    },
+                    "data_description": {
+                        "area_id": "",
+                        "name": ""
+                    },
+                    "submit": "Finish",
+                    "title": "Name and assign"
+                },
+                "user": {
+                    "data": {
+                        "device_id": "Device ID",
+                        "mac": "MAC address"
+                    },
+                    "data_description": {
+                        "device_id": "The Zentraly device ID of the child device.",
+                        "mac": "The MAC address of the child device."
+                    },
+                    "description": "Enter the device ID and MAC address of the Zentraly child device.",
+                    "title": "Add Zentraly child device"
+                }
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "boiler_on": {
+                "name": "Boiler"
+            },
+            "ot_dhw_enabled": {
+                "name": "Domestic hot water enabled"
+            },
+            "ot_heating_water_active": {
+                "name": "Heating water active"
+            },
+            "ot_winter_mode": {
+                "name": "Winter mode"
+            }
+        },
+        "button": {
+            "refresh_device_info": {
+                "name": "Refresh device information"
+            },
+            "reset_boiler": {
+                "name": "Reset boiler"
+            },
+            "reset_device": {
+                "name": "Reset device"
+            }
+        },
+        "number": {
+            "away_temperature": {
+                "name": "Away temperature"
+            },
+            "boiler_ignition_delay": {
+                "name": "Boiler ignition delay"
+            },
+            "boiler_shutdown_delay": {
+                "name": "Boiler shutdown delay"
+            },
+            "display_brightness": {
+                "name": "Display brightness"
+            },
+            "high_power_limit": {
+                "name": "High power limit"
+            },
+            "high_voltage_limit": {
+                "name": "High voltage limit"
+            },
+            "low_voltage_limit": {
+                "name": "Low voltage limit"
+            },
+            "temperature_offset": {
+                "name": "Temperature correction"
+            },
+            "timer": {
+                "name": "Timer"
+            },
+            "timer_off": {
+                "name": "Automatic shut-off duration"
+            },
+            "timer_off_channel": {
+                "name": "Automatic shut-off duration channel {channel}"
+            }
+        },
+        "select": {
+            "display_mode": {
+                "name": "Display selection",
+                "state": {
+                    "temperature": "Temperature",
+                    "time": "Time"
+                }
+            },
+            "operation_mode": {
+                "name": "Operation mode",
+                "state": {
+                    "auto": "Auto",
+                    "manual": "Manual",
+                    "off": "Off",
+                    "timer": "Timer"
+                }
+            },
+            "operation_mode_channel": {
+                "name": "Operation mode channel {channel}",
+                "state": {
+                    "auto": "Auto",
+                    "manual": "Manual",
+                    "off": "Off",
+                    "timer": "Timer"
+                }
+            }
+        },
+        "sensor": {
+            "battery_level": {
+                "name": "Battery"
+            },
+            "ch_setpoint": {
+                "name": "Central heating setpoint"
+            },
+            "ch_water_pressure": {
+                "name": "Central heating water pressure"
+            },
+            "current": {
+                "name": "Current"
+            },
+            "daily_energy": {
+                "name": "Daily energy"
+            },
+            "dhw_flow_rate": {
+                "name": "Domestic hot water flow rate"
+            },
+            "dhw_setpoint": {
+                "name": "Domestic hot water setpoint"
+            },
+            "dhw_temperature": {
+                "name": "Domestic hot water temperature"
+            },
+            "error_id": {
+                "name": "Error ID"
+            },
+            "feed_temperature": {
+                "name": "Feed temperature"
+            },
+            "modulation_level": {
+                "name": "Modulation level"
+            },
+            "output_type": {
+                "name": "Output type",
+                "state": {
+                    "on_off": "On/Off",
+                    "opentherm": "OpenTherm"
+                }
+            },
+            "power": {
+                "name": "Power"
+            },
+            "rssi": {
+                "name": "RSSI"
+            },
+            "voltage": {
+                "name": "Voltage"
+            },
+            "wifi_signal_power": {
+                "name": "Wi-Fi signal power"
+            }
+        },
+        "switch": {
+            "always_on_display": {
+                "name": "Always-on display"
+            },
+            "always_on_led": {
+                "name": "Always-on LED"
+            },
+            "child_lock": {
+                "name": "Child lock"
+            },
+            "comfort_mode": {
+                "name": "Comfort mode"
+            },
+            "disconnect_on_error": {
+                "name": "Disconnect on error"
+            },
+            "forced_mode": {
+                "name": "Forced mode"
+            },
+            "high_power_protection": {
+                "name": "High power protection"
+            },
+            "high_voltage_protection": {
+                "name": "High voltage protection"
+            },
+            "low_voltage_protection": {
+                "name": "Low voltage protection"
+            },
+            "power": {
+                "name": "Power"
+            },
+            "power_channel": {
+                "name": "Power channel {channel}"
+            },
+            "return_to_crono": {
+                "name": "Return to schedule"
+            },
+            "return_to_crono_channel": {
+                "name": "Return to schedule channel {channel}"
+            },
+            "timer_off_enable": {
+                "name": "Automatic shut-off"
+            },
+            "timer_off_enable_channel": {
+                "name": "Automatic shut-off channel {channel}"
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "The device could not complete the action."
+        },
+        "authentication_failed": {
+            "message": "Authentication failed for Zentraly device {device_id}."
+        },
+        "cannot_connect": {
+            "message": "Unable to communicate with the device."
+        },
+        "command_rejected": {
+            "message": "The device rejected the action."
+        },
+        "connection_busy": {
+            "message": "The Zentraly connection is busy. Please try again later."
+        },
+        "firmware_read_failed": {
+            "message": "Could not read firmware version."
+        },
+        "hardware_read_failed": {
+            "message": "Could not read hardware version."
+        },
+        "invalid_action": {
+            "message": "The requested value or operation is not supported by this device."
+        },
+        "invalid_response": {
+            "message": "The device returned an invalid response."
+        },
+        "missing_device_id": {
+            "message": "The device ID is missing for Zentraly subentry {subentry_id}."
+        },
+        "missing_mac": {
+            "message": "The MAC address is missing for Zentraly subentry {subentry_id}."
+        },
+        "no_platforms": {
+            "message": "No supported Home Assistant platforms were found for Zentraly device {device_id}."
+        },
+        "setup_cannot_connect": {
+            "message": "Unable to connect to Zentraly device {device_id}."
+        },
+        "unexpected_device": {
+            "message": "The device at {host} does not match the configured Zentraly device."
+        },
+        "unsupported_model": {
+            "message": "The Zentraly device with ID {device_id} is not supported."
+        },
+        "versions_read_failed": {
+            "message": "Could not read firmware or hardware version."
+        }
+    }
+}

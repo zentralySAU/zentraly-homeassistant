@@ -1,0 +1,19 @@
+name: Quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --no-sync prek run --all-files
+      - run: uv run --no-sync pytest --cov-report=json
+      - run: uv run --no-sync python scripts/check_config_flow_coverage.py

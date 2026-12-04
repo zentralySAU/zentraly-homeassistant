@@ -1,0 +1,409 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Este dispositivo ya está configurado.",
+      "child_added": "El dispositivo hijo Zentraly se agregó correctamente.",
+      "entry_not_loaded": "El dispositivo padre Zentraly no está cargado actualmente.",
+      "max_children": "Este dispositivo Zentraly alcanzó el número máximo de dispositivos hijos.",
+      "no_available_parents": "No hay dispositivos padre Zentraly disponibles para agregar un hijo. El padre debe estar cargado, admitir dispositivos hijos y tener capacidad disponible.",
+      "no_parents_configured": "No hay dispositivos padre Zentraly instalados.",
+      "parent_unavailable": "El padre seleccionado ya no está disponible. Vuelve a comenzar y selecciona un padre disponible.",
+      "reauth_successful": "La autenticación se renovó correctamente.",
+      "unsupported_device": "Este dispositivo Zentraly no admite la configuración automática.",
+      "unsupported_parent": "Este dispositivo Zentraly no admite dispositivos hijos.",
+      "wrong_device": "El dispositivo no coincide con el dispositivo Zentraly configurado.",
+      "zeroconf_only": "Los dispositivos Zentraly solo pueden agregarse después de ser descubiertos en la red local.",
+      "child_unavailable": "El dispositivo hijo ya no está configurado."
+    },
+    "error": {
+      "already_configured": "Este dispositivo ya está configurado.",
+      "cannot_connect": "No se pudo conectar con el dispositivo.",
+      "invalid_auth": "Contraseña incorrecta.",
+      "invalid_device": "El dispositivo hijo no devolvió una respuesta válida.",
+      "invalid_mac": "La dirección MAC no es válida.",
+      "parent_unavailable": "El padre seleccionado ya no está disponible. Selecciona otro padre.",
+      "unknown": "Error inesperado.",
+      "unsupported_child": "Este modelo no puede agregarse como hijo del dispositivo Zentraly seleccionado.",
+      "unsupported_device": "Este modelo de dispositivo Zentraly no es compatible.",
+      "invalid_area": "Esta área ya no existe. Selecciona otra área o borra la selección.",
+      "invalid_host": "Dirección IP o nombre de host no válido",
+      "invalid_password_format": "La contraseña debe contener exactamente 6 letras o dígitos (A–Z, a–z, 0–9).",
+      "wrong_device": "El dispositivo en esta dirección no coincide con el dispositivo configurado."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "password": "La contraseña configurada en el dispositivo Zentraly."
+        },
+        "description": "Introduce la contraseña del dispositivo Zentraly.",
+        "title": "Autenticación"
+      },
+      "child": {
+        "data": {
+          "device_id": "Identificador del dispositivo",
+          "mac": "Dirección MAC"
+        },
+        "data_description": {
+          "device_id": "El identificador Zentraly del dispositivo hijo.",
+          "mac": "La dirección MAC del dispositivo hijo."
+        },
+        "description": "Introduce el identificador y la dirección MAC del hijo que deseas agregar a {parent}.",
+        "title": "Agregar dispositivo hijo Zentraly"
+      },
+      "user": {
+        "data": {
+          "parent": "Dispositivo padre"
+        },
+        "data_description": {
+          "parent": "El dispositivo Zentraly a través del cual se comunica el hijo."
+        },
+        "description": "Seleccioná el dispositivo padre.",
+        "title": "Agregar dispositivo Zentraly hijo",
+        "menu_options": {
+          "manual": "Agregar un dispositivo por dirección IP",
+          "parent": "Agregar un dispositivo hijo"
+        }
+      },
+      "child_details": {
+        "data": {
+          "area_id": "Área",
+          "name": "Nombre del dispositivo"
+        },
+        "data_description": {
+          "area_id": "",
+          "name": ""
+        },
+        "submit": "Finalizar",
+        "title": "Nombrar y asignar"
+      },
+      "manual": {
+        "data": {
+          "device_id": "ID del dispositivo",
+          "host": "Dirección IP",
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "device_id": "El ID impreso en el dispositivo Zentraly.",
+          "host": "La dirección IPv4 del dispositivo Zentraly.",
+          "password": "La contraseña de 6 caracteres del dispositivo, formada solo por letras y dígitos. Las letras se convierten a mayúsculas."
+        },
+        "description": "Introduce los datos de conexión del dispositivo Zentraly."
+      },
+      "parent": {
+        "data": {
+          "parent": "Dispositivo padre"
+        },
+        "data_description": {
+          "parent": "El dispositivo Zentraly a través del cual se comunica el hijo."
+        },
+        "description": "Selecciona el dispositivo padre.",
+        "title": "Agregar dispositivo Zentraly hijo"
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Dirección IP"
+        },
+        "data_description": {
+          "host": "La dirección IPv4 del dispositivo Zentraly configurado."
+        },
+        "description": "Introduce la nueva dirección IPv4. Se utilizarán las credenciales actuales del dispositivo para verificar su identidad.",
+        "title": "Cambiar dirección IP del dispositivo"
+      }
+    }
+  },
+  "config_subentries": {
+    "device": {
+      "abort": {
+        "child_added": "El dispositivo hijo Zentraly se agregó correctamente.",
+        "entry_not_loaded": "El dispositivo padre Zentraly no está cargado actualmente.",
+        "max_children": "Este dispositivo Zentraly alcanzó el número máximo de dispositivos hijos.",
+        "parent_unavailable": "El padre seleccionado ya no está disponible. Vuelve a comenzar y selecciona un padre disponible.",
+        "unsupported_parent": "Este dispositivo Zentraly no admite dispositivos hijos.",
+        "child_unavailable": "El dispositivo hijo ya no está configurado."
+      },
+      "entry_type": "Dispositivo",
+      "error": {
+        "already_configured": "Este dispositivo ya está configurado.",
+        "cannot_connect": "No se pudo comunicar con el dispositivo hijo.",
+        "invalid_device": "El dispositivo hijo no devolvió una respuesta válida.",
+        "invalid_mac": "La dirección MAC no es válida.",
+        "unsupported_child": "Este modelo no puede agregarse como hijo del dispositivo Zentraly seleccionado.",
+        "unsupported_device": "Este modelo de dispositivo Zentraly no es compatible.",
+        "invalid_area": "Esta área ya no existe. Selecciona otra área o borra la selección."
+      },
+      "initiate_flow": {
+        "user": "Agregar dispositivo"
+      },
+      "step": {
+        "user": {
+          "data": {
+            "device_id": "Identificador del dispositivo",
+            "mac": "Dirección MAC"
+          },
+          "data_description": {
+            "device_id": "El identificador Zentraly del dispositivo hijo.",
+            "mac": "La dirección MAC del dispositivo hijo."
+          },
+          "description": "Introduce el identificador y la dirección MAC del dispositivo hijo Zentraly.",
+          "title": "Agregar dispositivo hijo Zentraly"
+        },
+        "child_details": {
+          "data": {
+            "area_id": "Área",
+            "name": "Nombre del dispositivo"
+          },
+          "data_description": {
+            "area_id": "",
+            "name": ""
+          },
+          "submit": "Finalizar",
+          "title": "Nombrar y asignar"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "action_failed": {
+      "message": "El dispositivo no pudo completar la acción."
+    },
+    "authentication_failed": {
+      "message": "Falló la autenticación del dispositivo Zentraly {device_id}."
+    },
+    "cannot_connect": {
+      "message": "No se pudo comunicar con el dispositivo."
+    },
+    "command_rejected": {
+      "message": "El dispositivo rechazó la acción."
+    },
+    "connection_busy": {
+      "message": "La conexión Zentraly está ocupada. Vuelve a intentarlo más tarde."
+    },
+    "invalid_action": {
+      "message": "Este dispositivo no admite el valor o la operación solicitados."
+    },
+    "invalid_response": {
+      "message": "El dispositivo devolvió una respuesta no válida."
+    },
+    "missing_device_id": {
+      "message": "Falta el identificador del dispositivo en la subentrada Zentraly {subentry_id}."
+    },
+    "missing_mac": {
+      "message": "Falta la dirección MAC en la subentrada Zentraly {subentry_id}."
+    },
+    "no_platforms": {
+      "message": "No se encontraron plataformas de Home Assistant compatibles con el dispositivo Zentraly {device_id}."
+    },
+    "setup_cannot_connect": {
+      "message": "No se pudo conectar con el dispositivo Zentraly {device_id}."
+    },
+    "unexpected_device": {
+      "message": "El dispositivo en {host} no coincide con el dispositivo Zentraly configurado."
+    },
+    "unsupported_model": {
+      "message": "El modelo de dispositivo Zentraly {device_id} no es compatible."
+    },
+    "versions_read_failed": {
+      "message": "No se pudo leer la versión de firmware ni la de hardware."
+    },
+    "firmware_read_failed": {
+      "message": "No se pudo leer la versión de firmware."
+    },
+    "hardware_read_failed": {
+      "message": "No se pudo leer la versión de hardware."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh_device_info": {
+        "name": "Actualizar información del dispositivo"
+      },
+      "reset_boiler": {
+        "name": "Reiniciar caldera"
+      },
+      "reset_device": {
+        "name": "Reiniciar dispositivo"
+      }
+    },
+    "binary_sensor": {
+      "boiler_on": {
+        "name": "Caldera"
+      },
+      "ot_dhw_enabled": {
+        "name": "Agua caliente sanitaria habilitada"
+      },
+      "ot_heating_water_active": {
+        "name": "Agua de calefacción activa"
+      },
+      "ot_winter_mode": {
+        "name": "Modo invierno"
+      }
+    },
+    "number": {
+      "away_temperature": {
+        "name": "Temperatura de ausencia"
+      },
+      "boiler_ignition_delay": {
+        "name": "Retardo de encendido de la caldera"
+      },
+      "boiler_shutdown_delay": {
+        "name": "Retardo de apagado de la caldera"
+      },
+      "display_brightness": {
+        "name": "Brillo de pantalla"
+      },
+      "high_power_limit": {
+        "name": "Límite de potencia alta"
+      },
+      "high_voltage_limit": {
+        "name": "Límite de tensión alta"
+      },
+      "low_voltage_limit": {
+        "name": "Límite de tensión baja"
+      },
+      "temperature_offset": {
+        "name": "Corrección de temperatura"
+      },
+      "timer": {
+        "name": "Temporizador"
+      },
+      "timer_off": {
+        "name": "Duración de apagado automático"
+      },
+      "timer_off_channel": {
+        "name": "Duración de apagado automático del canal {channel}"
+      }
+    },
+    "select": {
+      "display_mode": {
+        "name": "Selección de pantalla",
+        "state": {
+          "temperature": "Temperatura",
+          "time": "Hora"
+        }
+      },
+      "operation_mode": {
+        "name": "Modo de funcionamiento",
+        "state": {
+          "auto": "Automático",
+          "manual": "Manual",
+          "off": "Apagado",
+          "timer": "Temporizador"
+        }
+      },
+      "operation_mode_channel": {
+        "name": "Modo de funcionamiento del canal {channel}",
+        "state": {
+          "auto": "Automático",
+          "manual": "Manual",
+          "off": "Apagado",
+          "timer": "Temporizador"
+        }
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Batería"
+      },
+      "ch_setpoint": {
+        "name": "Consigna de calefacción"
+      },
+      "ch_water_pressure": {
+        "name": "Presión del agua de calefacción"
+      },
+      "current": {
+        "name": "Corriente"
+      },
+      "daily_energy": {
+        "name": "Energía diaria"
+      },
+      "dhw_flow_rate": {
+        "name": "Caudal de agua caliente sanitaria"
+      },
+      "dhw_setpoint": {
+        "name": "Consigna de agua caliente sanitaria"
+      },
+      "dhw_temperature": {
+        "name": "Temperatura de agua caliente sanitaria"
+      },
+      "error_id": {
+        "name": "ID de error"
+      },
+      "feed_temperature": {
+        "name": "Temperatura de impulsión"
+      },
+      "modulation_level": {
+        "name": "Nivel de modulación"
+      },
+      "output_type": {
+        "name": "Tipo de salida",
+        "state": {
+          "on_off": "Encendido/Apagado",
+          "opentherm": "OpenTherm"
+        }
+      },
+      "power": {
+        "name": "Potencia"
+      },
+      "rssi": {
+        "name": "RSSI"
+      },
+      "voltage": {
+        "name": "Tensión"
+      },
+      "wifi_signal_power": {
+        "name": "Potencia de señal Wi-Fi"
+      }
+    },
+    "switch": {
+      "always_on_display": {
+        "name": "Pantalla siempre encendida"
+      },
+      "always_on_led": {
+        "name": "LED siempre encendido"
+      },
+      "child_lock": {
+        "name": "Bloqueo infantil"
+      },
+      "comfort_mode": {
+        "name": "Modo confort"
+      },
+      "disconnect_on_error": {
+        "name": "Desconectar ante un error"
+      },
+      "forced_mode": {
+        "name": "Modo forzado"
+      },
+      "high_power_protection": {
+        "name": "Protección de potencia alta"
+      },
+      "high_voltage_protection": {
+        "name": "Protección de tensión alta"
+      },
+      "low_voltage_protection": {
+        "name": "Protección de tensión baja"
+      },
+      "power": {
+        "name": "Potencia"
+      },
+      "power_channel": {
+        "name": "Encendido del canal {channel}"
+      },
+      "return_to_crono": {
+        "name": "Volver a la programación"
+      },
+      "return_to_crono_channel": {
+        "name": "Volver a la programación del canal {channel}"
+      },
+      "timer_off_enable": {
+        "name": "Apagado automático"
+      },
+      "timer_off_enable_channel": {
+        "name": "Apagado automático del canal {channel}"
+      }
+    }
+  }
+}

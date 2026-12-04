@@ -1,0 +1,13 @@
+# Quality baseline
+
+Zentraly uses the Home Assistant Bronze rules as its minimum internal quality baseline. This is not an official Marketplace certification or quality-scale award. The inherited rule inventory lives in `custom_components/zentraly/quality_scale.yaml`.
+
+Every change must preserve device behavior, independent platform support, gateway/child routing and endpoint isolation. Keep the complete test suite and 100% statement/branch coverage for the configuration flow. Overall coverage must not fall below 90%.
+
+Before a stable release, confirm every applicable Bronze rule against the published documentation and packaged integration. Exceptions require an explicit reason. Higher-tier completed rules should be preserved. Legacy `done` entries are a starting inventory, not a substitute for the Marketplace audit.
+
+Run tests, Ruff, mypy, pylint, pre-commit, hassfest and HACS validation. Do not ignore HACS checks to obtain catalog admission. Test real discovery separately before declaring physical-device compatibility verified.
+
+For this multi-checkout workspace, explicitly set `UV_PROJECT_ENVIRONMENT=.venv` when invoking uv, so the Core environment is never reused.
+
+Migration check (2026-12-04): all 391 imported tests pass against the published HA 2026.12.0 wheel in an isolated environment. Total coverage is 93.35%, with complete statement and branch coverage for config flow, coordinator and shared entity. Device behavior has not been revalidated on physical hardware for this package.
