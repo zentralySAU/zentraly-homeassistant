@@ -23,7 +23,7 @@ from homeassistant.exceptions import (
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.importlib import async_import_module
-from homeassistant.helpers.typing import UNDEFINED
+from homeassistant.helpers.typing import Undefined
 from zentraly import (
     DeviceModel,
     ZentralyApi,
@@ -125,8 +125,8 @@ async def _async_refresh_device_info(
     if changed:
         device_registry.async_update_device(
             registry_device_id,
-            sw_version=firmware_version if firmware_version is not None else UNDEFINED,
-            hw_version=hardware_version if hardware_version is not None else UNDEFINED,
+            sw_version=firmware_version if firmware_version is not None else Undefined,
+            hw_version=hardware_version if hardware_version is not None else Undefined,
         )
 
         _LOGGER.debug(
