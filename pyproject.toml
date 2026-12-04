@@ -36,6 +36,7 @@ fail_under = 90
 show_missing = true
 
 [tool.mypy]
+strict = true
 python_version = "3.14"
 follow_imports = "silent"
 check_untyped_defs = true
