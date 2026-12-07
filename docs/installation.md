@@ -14,7 +14,7 @@ Do not load a development Core copy and this custom component with the same `zen
 
 ## Install through Marketplace
 
-Use prerelease **0.1.0b1** for this installation test. Enable prereleases in the repository settings and select that version. A stable release is not available yet.
+Install stable release **0.1.0**. Prereleases do not need to be enabled.
 
 1. Open **Settings > Marketplace** as an administrator and accept its initial notice if prompted.
 2. Add `https://github.com/zentralySAU/zentraly-homeassistant` as a custom repository with category **Integration**. Until catalog admission, Zentraly may not appear in ordinary catalog search.
@@ -22,9 +22,21 @@ Use prerelease **0.1.0b1** for this installation test. Enable prereleases in the
 4. Restart HA if it requests it. A first config-flow installation normally loads without a restart; updates of loaded integrations can require one.
 5. Open **Settings > Devices & services > Add integration**, choose **Zentraly**, and follow one of the paths below.
 
+### GitHub connection and catalog status
+
+Until Zentraly is included in the shared catalog, adding this custom repository requires connecting GitHub to Marketplace. Its device sign-in code authorizes that connection; it is not device authentication or approval of Zentraly. Never enter your Zentraly device password into GitHub.
+
+After catalog inclusion, browsing, installing and updating catalog content do not require a GitHub connection. Marketplace automatically recognizes an already installed custom repository when it becomes a catalog entry; reinstallation is not required. See [Marketplace's GitHub connection documentation](https://www.home-assistant.io/integrations/marketplace/#connecting-github).
+
+### Select the intended version
+
+Select the stable release **0.1.0** and confirm the installed version on the repository page. Use a designated prerelease only when testing a future candidate; the default branch is not a substitute for a release.
+
+Repository publication and catalog admission are separate: a published stable release can be installed by URL while catalog review is pending.
+
 ## Add a discovered device
 
-After the integration is installed, check **Settings > Devices & services > Discovered**. If a supported device appears, select **Configure**, enter the device password and submit. The integration verifies connectivity and authentication before creating an entry. Discovery before installation must not be assumed; physical discovery validation is still pending.
+After the integration is installed, check **Settings > Devices & services > Discovered**. If a supported device appears, select **Configure**, enter the device password and submit. The integration verifies connectivity and authentication before creating an entry. Discovery before installation must not be assumed.
 
 The password must contain exactly six ASCII letters/digits, without symbols. Letters are converted to uppercase before authentication and saving.
 
@@ -64,7 +76,9 @@ If the device rejects stored credentials, HA requests reauthentication. Enter it
 
 ## Update the integration
 
-Install a published update through Marketplace, read its release notes and restart when requested. Integration release versions and the pinned library dependency are maintained separately. Back up HA before installing a test release or making a distribution change.
+Install a published update through Marketplace, read its release notes and restart when requested. Integration release versions and the pinned library dependency are maintained separately. Back up HA before installing a test release or making a distribution change. Published updates appear through Marketplace and HA's update interface; they may not appear immediately. Custom repositories use a GitHub connection to check for updates. See the [official update behavior](https://contributors.home-assistant.io/marketplace/guides/releases/#how-a-release-reaches-users).
+
+To return to an earlier release, use the repository menu to select an available previous version and restart when requested. A package downgrade does not undo configuration migrations: restore a compatible backup if its release notes require one. Do not delete working entries just to update the integration.
 
 ## Remove a child or parent
 

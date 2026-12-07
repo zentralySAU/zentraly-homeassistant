@@ -72,6 +72,8 @@ def validate() -> None:
         "docs/testing.md",
         "docs/quality.md",
         "docs/bronze-audit.md",
+        "docs/releases.md",
+        "docs/release-notes/0.1.0.md",
     ):
         document = ROOT / name
         text = document.read_text()

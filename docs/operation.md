@@ -16,6 +16,8 @@ For models that support both direct and child connections, the Wi-Fi signal enti
 
 ## Troubleshooting
 
+- **Repository not found in Marketplace:** Until catalog admission, add it by the repository URL in the [installation guide](installation.md#install-through-marketplace). Select the stable release; prereleases are only needed for designated test candidates.
+- **UNDEFINED deprecation warning:** Stable release 0.1.0 includes the replacement for the deprecated alias. Confirm the installed version and restart HA after updating; copying files into the installed component is not part of the update procedure.
 - **Network device not discovered:** Check that third-party connections are enabled, the device is reachable, and Home Assistant and the device are on the same local network.
 - **No parent listed:** Configure a ZTTIN or supported gateway first, check that its entry is loaded, and confirm that it supports the child. ZTTIN has a one-child limit; the three gateways have no child-count limit imposed by the integration.
 - **Child cannot be added:** Check the child device ID and full MAC address and that it responds through the selected parent. Duplicate devices and unsupported parent-child combinations are rejected.
@@ -50,7 +52,7 @@ This example assumes a Celsius HA instance. Replace the example entity ID with y
 
 ## Known limitations
 
-- Discovery of a not-yet-installed custom integration is not guaranteed. Discovery after installation and DHCP address changes still need physical validation for this distribution.
+- Discovery of a not-yet-installed custom integration is not guaranteed. mDNS visibility depends on network configuration; manual IPv4 setup is available.
 - Manual setup/reconfiguration accepts IPv4 addresses only and uses port 80.
 - Passwords are exactly six ASCII alphanumeric characters and are normalized to uppercase.
 - The device ID's full format is not fixed. The integration checks supported model and duplicates, but a device-ID read command is not implemented.
@@ -58,7 +60,7 @@ This example assumes a Celsius HA instance. Replace the example entity ID with y
 - A parent connection is shared by its children. Losing it affects their availability; a nonresponding child can be isolated from its responding siblings.
 - Child discovery, child area creation and dialogs are not equivalent to HA's native parent setup. Only supported parent-child combinations are allowed.
 - There are no periodic firmware/hardware version reads, and the integration does not update device firmware.
-- No new physical compatibility claim is made by the automated tests alone. Marketplace installation, update/removal and hardware behavior have separate tracking tasks.
+- Automated tests do not establish physical compatibility by themselves. The owner confirmed physical testing on December 7, 2026; no per-model/firmware test matrix was supplied. Installer lifecycle and detailed discovery evidence remain separately tracked.
 
 ## Report a problem
 

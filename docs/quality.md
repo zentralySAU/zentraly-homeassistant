@@ -10,7 +10,7 @@ Run tests, Ruff, mypy, pylint, pre-commit, hassfest and HACS validation. Do not 
 
 For this multi-checkout workspace, explicitly set `UV_PROJECT_ENVIRONMENT=.venv` when invoking uv, so the Core environment is never reused.
 
-Migration check (2026-12-04): all 391 imported tests pass against the published HA 2026.12.0 wheel in an isolated environment. Total coverage is 93.35%, with complete statement and branch coverage for config flow, coordinator and shared entity. Device behavior has not been revalidated on physical hardware for this package.
+Migration check (2026-12-04): all 391 imported tests pass against the published HA 2026.12.0 wheel in an isolated environment. Total coverage is 93.35%, with complete statement and branch coverage for config flow, coordinator and shared entity. The owner subsequently confirmed physical-device testing on December 7, 2026; no model/firmware-specific test matrix was supplied.
 
 Strict mypy is enabled in pyproject.toml and enforced by the same local/CI hooks. Initial GitHub HACS, hassfest and quality workflows also passed.
 

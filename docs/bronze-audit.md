@@ -45,7 +45,7 @@ The initial README was a migration stub, and the imported Core page contained we
 
 ## Still outside this result
 
-[Clean Marketplace installation](https://github.com/zentralySAU/zentraly-homeassistant/issues/1), [physical Zeroconf](https://github.com/zentralySAU/zentraly-homeassistant/issues/2), live device/reconnection tests, release publication and catalog admission remain pending. An isolated stable lab and successful configuration validation do not replace those checks. Higher-tier `done` entries are inherited; this audit does not certify Silver, Gold or Platinum.
+The owner confirmed installation through Marketplace from `main` at commit `f021190`; packaged translations/images and the pinned dependency were inspected. Candidate 0.1.0b2 has passed [quality](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412605) and [HACS/hassfest](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412602). On December 7, 2026, the owner confirmed physical-device tests and authorized stable release preparation/publication. No per-model/firmware test matrix was supplied. Candidate update/restart/removal and detailed [Zeroconf evidence](https://github.com/zentralySAU/zentraly-homeassistant/issues/2) are not inferred from that general confirmation. Catalog admission remains pending. See the [release checklist](releases.md). An isolated stable lab and successful configuration validation do not replace those checks. Higher-tier `done` entries are inherited; this audit does not certify Silver, Gold or Platinum.
 
 ## References
 
