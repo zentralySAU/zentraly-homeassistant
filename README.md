@@ -27,7 +27,7 @@ After installation, add **Zentraly** from **Settings > Devices & services > Add 
 - [Supported models, parent/child combinations and features](docs/devices.md).
 - [State updates, actions, limitations and troubleshooting](docs/operation.md).
 - [Internal Bronze quality audit](docs/bronze-audit.md) and [quality policy](docs/quality.md).
-- [Developer setup and isolated stable-HA testing](docs/testing.md).
+- [Development and automated checks](docs/testing.md).
 - [Release preparation and catalog submission](docs/releases.md).
 
 ## Support
