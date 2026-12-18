@@ -22,7 +22,7 @@ from zentraly import ZentralyAuthenticationError, ZentralyConnectionError
 from custom_components.zentraly.const import DOMAIN
 
 from .conftest import DEVICE_ID, HOST, PASSWORD
-from .test_config_flow import _zeroconf_info
+from .test_config_flow import _assert_preserved_input, _zeroconf_info
 
 pytestmark = pytest.mark.usefixtures("mock_setup_entry", "mock_api")
 NEW_HOST = "192.168.1.43"
@@ -98,6 +98,7 @@ async def test_user_auth_recovery(
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "manual"
     assert result["errors"] == {"base": key}
+    _assert_preserved_input(result, user_input)
     mock_api.async_validate_password.side_effect = None
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], user_input=user_input
@@ -155,6 +156,9 @@ async def test_user_invalid_ip_recovery(
     )
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {CONF_HOST: "invalid_host"}
+    _assert_preserved_input(
+        result, {CONF_HOST: host, CONF_DEVICE_ID: DEVICE_ID, CONF_PASSWORD: PASSWORD}
+    )
     mock_api.async_validate_password.assert_not_awaited()
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],

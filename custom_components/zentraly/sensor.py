@@ -21,6 +21,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from zentraly import SensorCapability, ZentralyOutputType, ZentralySensorApi
 
+from .attribute_entities import add_attribute_entities
 from .const import DOMAIN
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api, read_api_value
@@ -141,6 +142,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly sensor entities."""
+    add_attribute_entities(entry, "sensor", async_add_entities)
 
     parent_entities = _create_sensor_entities(
         entry.runtime_data.device,

@@ -3071,19 +3071,19 @@ wheels = [
 
 [[package]]
 name = "zentraly"
-version = "0.4.1"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/3f/a71c5ae37ff39d718c9c6f336e73f11cf6c11f57e75ec5cc72fb4839e6c3/zentraly-0.4.1.tar.gz", hash = "sha256:e720d53d79360a3f2f4c308108b5d522728f44cdb38498fae5fb6d9aba5e34cb", size = 91028, upload-time = "2026-11-19T21:36:42.397Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a8/70/290102ce45a6e746fa5d68c01cddfd6c46009dc8b538bc074b8d39125a57/zentraly-0.5.0.tar.gz", hash = "sha256:1054fe622b944960566748dba439a81cc519af554b9646a6cfdfd2443b9b76f2", size = 105236, upload-time = "2026-12-18T14:52:51.515Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bc/05/f8a070182915670d5b4548632bfcdc805b748ba41e2892449a9fd789408c/zentraly-0.4.1-py3-none-any.whl", hash = "sha256:40bc5a7757abcb22d8627b8d75548881302fcd412b73e98892a86bd08b030c19", size = 116526, upload-time = "2026-11-19T21:36:41.176Z" },
+    { url = "https://files.pythonhosted.org/packages/71/22/c49720f637eb7158d647305ce7bcd531c898ce1ed414a0b9374ffc78393c/zentraly-0.5.0-py3-none-any.whl", hash = "sha256:33aade0b792aa547d4cd8d53fb19ba84313769fd7bb8bf96030e70d4c3675dbc", size = 134717, upload-time = "2026-12-18T14:52:50.173Z" },
 ]
 
 [[package]]
 name = "zentraly-homeassistant"
-version = "0.1.0"
+version = "0.2.0"
 source = { virtual = "." }
 dependencies = [
     { name = "zentraly" },
@@ -3101,7 +3101,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "zentraly", specifier = "==0.4.1" }]
+requires-dist = [{ name = "zentraly", specifier = "==0.5.0" }]
 
 [package.metadata.requires-dev]
 dev = [

@@ -6,7 +6,7 @@ from functools import partial
 import logging
 from typing import Any, override
 
-from homeassistant.components.number import NumberEntity
+from homeassistant.components.number import NumberDeviceClass, NumberEntity
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
@@ -22,10 +22,12 @@ from homeassistant.helpers.event import async_call_later
 from zentraly import NumberCapability, ZentralyApiError, ZentralyNumberApi
 
 from .actions import translate_action_errors
+from .attribute_entities import add_attribute_entities
 from .const import DOMAIN
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api, read_api_value
 from .models import ZentralyConfigEntry, ZentralyDevice
+from .temperature import snap_converted_temperature
 
 PARALLEL_UPDATES = 1
 
@@ -112,6 +114,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly number entities."""
+    add_attribute_entities(entry, "number", async_add_entities)
 
     parent_entities = _create_number_entities(
         entry.runtime_data.device,
@@ -189,11 +192,13 @@ class ZentralyNumber(ZentralyEntity, NumberEntity):
         if capability in _CONFIG_CAPABILITIES:
             self._attr_entity_category = EntityCategory.CONFIG
 
-        if capability in (
-            NumberCapability.AWAY_TEMPERATURE,
-            NumberCapability.TEMPERATURE_OFFSET,
-        ):
+        if capability is NumberCapability.AWAY_TEMPERATURE:
             self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+            self._attr_device_class = NumberDeviceClass.TEMPERATURE
+
+        elif capability is NumberCapability.TEMPERATURE_OFFSET:
+            self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+            self._attr_device_class = NumberDeviceClass.TEMPERATURE_DELTA
 
         elif capability is NumberCapability.DISPLAY_BRIGHTNESS:
             self._attr_native_unit_of_measurement = PERCENTAGE
@@ -365,9 +370,11 @@ class ZentralyNumber(ZentralyEntity, NumberEntity):
             success = await self._number_api.async_set_timer_off(value)
 
         elif self._capability is NumberCapability.AWAY_TEMPERATURE:
+            value = snap_converted_temperature(self, value)
             success = await self._number_api.async_set_away_temperature(value)
 
         elif self._capability is NumberCapability.TEMPERATURE_OFFSET:
+            value = snap_converted_temperature(self, value)
             success = await self._number_api.async_set_temperature_offset(value)
 
         elif self._capability is NumberCapability.DISPLAY_BRIGHTNESS:

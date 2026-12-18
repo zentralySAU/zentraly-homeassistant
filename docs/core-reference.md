@@ -1,4 +1,4 @@
-> Historical complete Core documentation imported as migration reference. Installation paths and official quality labels must be adapted before release. See the README for Marketplace setup.
+> Historical reference for the former Home Assistant Core integration. For current Marketplace setup, see [installation](installation.md), [supported models](devices.md#models), and [operation](operation.md).
 
 ---
 title: Zentraly

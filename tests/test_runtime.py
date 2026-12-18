@@ -7,6 +7,7 @@ from unittest.mock import MagicMock
 
 from homeassistant.const import CONF_DEVICE_ID, CONF_MAC
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
@@ -116,8 +117,15 @@ async def test_multichannel_runtime(
     mock_api.async_execute_command.side_effect = execute
     assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done(wait_background_tasks=True)
-    first = f"switch.{device_id.lower()}_power_channel_1"
-    second = f"switch.{device_id.lower()}_power_channel_2"
+    registry = er.async_get(hass)
+    first = registry.async_get_entity_id(
+        "switch", DOMAIN, f"{device_id}_power_channel_1"
+    )
+    second = registry.async_get_entity_id(
+        "switch", DOMAIN, f"{device_id}_power_channel_2"
+    )
+    assert first is not None
+    assert second is not None
     assert hass.states.get(first).state == "off"
     assert hass.states.get(second).state == "off"
     listener = mock_api.add_report_listener.call_args.args[1]

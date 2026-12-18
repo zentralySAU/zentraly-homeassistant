@@ -3,7 +3,7 @@
 from collections.abc import Awaitable, Callable
 from typing import override
 
-from homeassistant.components.button import ButtonEntity
+from homeassistant.components.button import ButtonDeviceClass, ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -11,6 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from zentraly import ButtonCapability, ZentralyButtonApi
 
 from .actions import translate_action_errors
+from .attribute_entities import add_attribute_entities
 from .const import DOMAIN
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api
@@ -51,6 +52,12 @@ def _create_button_entities(
 ) -> list[ButtonEntity]:
     """Create button entities supported by a Zentraly device."""
 
+    if device.attribute_api is not None:
+        return (
+            [ZentralyRefreshDeviceInfoButton(device, refresh)]
+            if device.supports_device_info
+            else []
+        )
     button_api = get_platform_api(device, ZentralyButtonApi)
 
     entities: list[ButtonEntity] = [
@@ -74,6 +81,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly button entities."""
+    add_attribute_entities(entry, "button", async_add_entities)
 
     parent_entities = _create_button_entities(
         entry.runtime_data.device,
@@ -120,6 +128,8 @@ class ZentralyButton(ZentralyEntity, ButtonEntity):
 
         self._attr_unique_id = f"{device.device_id}_{capability.value}"
         self._attr_translation_key = capability.value
+        if capability is ButtonCapability.RESET_DEVICE:
+            self._attr_device_class = ButtonDeviceClass.RESTART
 
         if capability in _CONFIG_CAPABILITIES:
             self._attr_entity_category = EntityCategory.CONFIG

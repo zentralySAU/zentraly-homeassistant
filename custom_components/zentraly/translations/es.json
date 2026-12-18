@@ -26,7 +26,7 @@
       "unsupported_child": "Este modelo no puede agregarse como hijo del dispositivo Zentraly seleccionado.",
       "unsupported_device": "Este modelo de dispositivo Zentraly no es compatible.",
       "invalid_area": "Esta área ya no existe. Selecciona otra área o borra la selección.",
-      "invalid_host": "Dirección IP o nombre de host no válido",
+      "invalid_host": "Ingresá una dirección IPv4 válida.",
       "invalid_password_format": "La contraseña debe contener exactamente 6 letras o dígitos (A–Z, a–z, 0–9).",
       "wrong_device": "El dispositivo en esta dirección no coincide con el dispositivo configurado."
     },
@@ -37,7 +37,7 @@
           "password": "Contraseña"
         },
         "data_description": {
-          "password": "La contraseña configurada en el dispositivo Zentraly."
+          "password": "La contraseña de 6 caracteres del dispositivo, formada solo por letras y dígitos. Las letras se convierten a mayúsculas."
         },
         "description": "Introduce la contraseña del dispositivo Zentraly.",
         "title": "Autenticación"
@@ -55,14 +55,7 @@
         "title": "Agregar dispositivo hijo Zentraly"
       },
       "user": {
-        "data": {
-          "parent": "Dispositivo padre"
-        },
-        "data_description": {
-          "parent": "El dispositivo Zentraly a través del cual se comunica el hijo."
-        },
-        "description": "Seleccioná el dispositivo padre.",
-        "title": "Agregar dispositivo Zentraly hijo",
+        "title": "Agregar dispositivo Zentraly",
         "menu_options": {
           "manual": "Agregar un dispositivo por dirección IP",
           "parent": "Agregar un dispositivo hijo"
@@ -240,6 +233,36 @@
       },
       "ot_winter_mode": {
         "name": "Modo invierno"
+      },
+      "valve_state": {
+        "name": "Demanda de válvula"
+      },
+      "valve_state_channel": {
+        "name": "Demanda de válvula {channel}"
+      },
+      "pump_on": {
+        "name": "Salida de bomba"
+      },
+      "output_state_channel": {
+        "name": "Estado de salida {channel}"
+      },
+      "water_detected": {
+        "name": "Detección de agua"
+      },
+      "door_open": {
+        "name": "Apertura de puerta"
+      }
+    },
+    "climate": {
+      "thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "antifreeze": "Anticongelamiento",
+              "on": "Encendido"
+            }
+          }
+        }
       }
     },
     "number": {
@@ -275,6 +298,63 @@
       },
       "timer_off_channel": {
         "name": "Duración de apagado automático del canal {channel}"
+      },
+      "valve_delay": {
+        "name": "Retardo de cierre de válvula"
+      },
+      "pump_ignition_delay": {
+        "name": "Retardo de arranque de bomba"
+      },
+      "pump_shutdown_delay": {
+        "name": "Retardo de apagado de bomba"
+      },
+      "minimum_brightness": {
+        "name": "Brillo mínimo"
+      },
+      "automatic_valve_closure_time": {
+        "name": "Tiempo de cierre automático"
+      },
+      "low_power_limit": {
+        "name": "Límite de baja potencia"
+      },
+      "power_protection_hold_time": {
+        "name": "Tiempo de protección de potencia"
+      },
+      "voltage_protection_hold_time": {
+        "name": "Tiempo de protección de tensión"
+      },
+      "voltage_calibration": {
+        "name": "Calibración de tensión"
+      },
+      "power_calibration": {
+        "name": "Calibración de potencia"
+      },
+      "delay_between_attempts": {
+        "name": "Retardo entre intentos"
+      },
+      "power_on_attempts": {
+        "name": "Intentos de encendido"
+      },
+      "target_temperature": {
+        "name": "Temperatura objetivo"
+      },
+      "delta_temperature": {
+        "name": "Diferencial de temperatura"
+      },
+      "delay_prioritization": {
+        "name": "Retardo de priorización"
+      },
+      "turn_on_delay": {
+        "name": "Retardo de encendido"
+      },
+      "protection_temperature": {
+        "name": "Temperatura de protección"
+      },
+      "comfort_temperature": {
+        "name": "Temperatura de confort"
+      },
+      "antifreeze_temperature": {
+        "name": "Temperatura antihielo"
       }
     },
     "select": {
@@ -301,6 +381,30 @@
           "manual": "Manual",
           "off": "Apagado",
           "timer": "Temporizador"
+        }
+      },
+      "config_boiler_output_channel": {
+        "name": "Configuración de salida {channel}",
+        "state": {
+          "disabled": "Deshabilitada",
+          "enabled": "Habilitada",
+          "heating": "Calefacción",
+          "domestic_hot_water": "Agua caliente sanitaria"
+        }
+      },
+      "display_orientation": {
+        "name": "Orientación de pantalla",
+        "state": {
+          "normal": "Normal",
+          "inverted": "Invertida"
+        }
+      },
+      "motor_thrust": {
+        "name": "Fuerza del motor",
+        "state": {
+          "low": "Baja",
+          "medium": "Media",
+          "high": "Alta"
         }
       }
     },
@@ -356,6 +460,43 @@
       },
       "wifi_signal_power": {
         "name": "Potencia de señal Wi-Fi"
+      },
+      "life_time": {
+        "name": "Tiempo de funcionamiento acumulado"
+      },
+      "output_time_channel": {
+        "name": "Tiempo de funcionamiento de salida {channel}"
+      },
+      "output_temperature_channel": {
+        "name": "Temperatura de salida {channel}"
+      },
+      "supply_temperature": {
+        "name": "Temperatura de ida"
+      },
+      "return_temperature": {
+        "name": "Temperatura de retorno"
+      },
+      "target_temperature": {
+        "name": "Temperatura objetivo"
+      },
+      "daily_water_usage": {
+        "name": "Consumo diario de agua"
+      },
+      "monthly_water_usage": {
+        "name": "Consumo mensual de agua"
+      },
+      "operating_mode": {
+        "name": "Modo de funcionamiento",
+        "state": {
+          "off": "Apagado",
+          "manual": "Manual",
+          "auto": "Automático",
+          "away": "Ausente",
+          "slave": "Esclavo",
+          "comfort": "Confort",
+          "antifreeze": "Antihielo",
+          "on": "Encendido"
+        }
       }
     },
     "switch": {
@@ -390,7 +531,7 @@
         "name": "Potencia"
       },
       "power_channel": {
-        "name": "Encendido del canal {channel}"
+        "name": "Salida {channel}"
       },
       "return_to_crono": {
         "name": "Volver a la programación"
@@ -403,6 +544,35 @@
       },
       "timer_off_enable_channel": {
         "name": "Apagado automático del canal {channel}"
+      },
+      "boiler_reversal_enable": {
+        "name": "Invertir salida de caldera"
+      },
+      "pump_reversal_enable": {
+        "name": "Invertir salida de bomba"
+      },
+      "valve_reversal_enable_channel": {
+        "name": "Invertir válvula {channel}"
+      },
+      "automatic_valve_closure": {
+        "name": "Cierre automático de válvula"
+      },
+      "low_power_protection": {
+        "name": "Protección por baja potencia"
+      },
+      "reverse_direction": {
+        "name": "Invertir dirección"
+      },
+      "dry_contact": {
+        "name": "Contacto seco"
+      },
+      "pump_power": {
+        "name": "Bomba"
+      }
+    },
+    "valve": {
+      "valve_state": {
+        "name": "Válvula"
       }
     }
   }

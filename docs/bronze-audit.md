@@ -1,6 +1,6 @@
 # Internal Bronze audit
 
-Date: December 4, 2026. Target: the independently packaged Zentraly custom integration, Home Assistant **2026.12.0**, Python library **0.4.1**.
+Updated December 18, 2026. Test baseline is Home Assistant **2026.12.0**. The expanded integration uses Python library **0.5.0**. The previous stable release 0.1.0 uses **0.4.1**.
 
 This is an internal application of the [Home Assistant Bronze rules](https://contributors.home-assistant.io/core/quality-scale/rules/) to a custom integration. It is not an official tier, Core acceptance or hardware certification. Review each rule independently; a successful validator cannot establish every behavioral requirement.
 
@@ -9,12 +9,12 @@ This is an internal application of the [Home Assistant Bronze rules](https://con
 | Rule | Result | Evidence and scope |
 | --- | --- | --- |
 | `action-setup` | Exempt | No custom service actions are registered. `actions.py` translates errors for standard entity actions. |
-| `appropriate-polling` | Code review passes | HA coordinator uses a five-minute fallback; library model policy disables periodic reads for battery thermostats and gateways. Entry polling preferences are respected. Hardware suitability is a separate test. |
+| `appropriate-polling` | Code review passes | HA coordinator uses a five-minute fallback; library model policy disables periodic reads for battery devices and gateways. Entry polling preferences are respected. Hardware suitability is a separate test. |
 | `brands` | Custom-integration equivalent passes | Packaged PNG icons at 256×256 and 512×512, and logos at 512×256 and 1024×512, are present and readable. HACS/hassfest validate packaging. Core's separate brands-repository requirement is replaced by the documented custom-integration `brand/` mechanism; no upstream brand approval is claimed. |
 | `common-modules` | Code review passes | Shared coordinator, entity base, typed models and constants have dedicated modules; platform behavior remains separate. |
-| `config-flow` | Code review and tests pass | UI discovery, manual setup, child subentries, reauthentication and IPv4 reconfiguration; English/Spanish translations are bundled. |
-| `config-flow-test-coverage` | Measured pass | `config_flow.py`: **309/309 statements and 136/136 branches**, no missing statements/branches. Tests cover happy paths, recoverable connection/authentication errors, duplicate rejection and terminal success/abort outcomes. No options/import flow exists. |
-| `dependency-transparency` | Public provenance checked | `zentraly==0.4.1` is published on PyPI under Apache-2.0, with public source, tag and publishing workflow in `zentraly-python`. |
+| `config-flow` | Code review and tests pass | UI discovery, manual setup, child subentries, reauthentication and IPv4 reconfiguration; English, Spanish and Latin American Spanish are bundled. Forms preserve submitted values after recoverable errors. |
+| `config-flow-test-coverage` | Measured pass | `config_flow.py`: **315/315 statements and 138/138 branches**, no missing statements/branches. Tests cover happy paths, recoverable connection/authentication errors, duplicate rejection and terminal success/abort outcomes. No options/import flow exists. |
+| `dependency-transparency` | Public provenance checked | `zentraly==0.5.0` is pinned by the expanded integration. The Python package uses Apache-2.0 and has public source and a Trusted Publishing workflow in `zentraly-python`. |
 | `docs-actions` | Exempt | No custom service actions. Standard entity operations and their effects are described in [operation](operation.md#actions-and-automations). |
 | `docs-conditions` | Exempt | No custom conditions. Standard HA entity/state conditions remain available. |
 | `docs-high-level-description` | Documentation review passes | README describes the brand, products, local connection and separate library, and links to zentraly.com. |
@@ -25,7 +25,7 @@ This is an internal application of the [Home Assistant Bronze rules](https://con
 | `entity-unique-id` | Code review passes | Every platform uses stable device identity/capability; multi-channel entities include channel identity. |
 | `has-entity-name` | Code review passes | The shared entity and platforms opt into entity naming; climate's main feature uses the device name. |
 | `runtime-data` | Code review and strict types pass | Typed `ConfigEntry[ZentralyData]` stores runtime objects and is consumed by platforms. |
-| `test-before-configure` | Code review and flow tests pass | Parent authentication/MAC read and child communication validation precede entry/subentry persistence. Failures can be corrected. Protocol-based device-ID reading is not implemented or claimed. |
+| `test-before-configure` | Code review and flow tests pass | Parent authentication/MAC read and the model-specific child checks precede entry/subentry persistence. Report-only children require the parent connection and identity checks. Failures can be corrected. Protocol-based device-ID reading is not implemented or claimed. |
 | `test-before-setup` | Code review and startup tests pass | Credentials/identity are validated before entity setup. Expected setup/authentication errors use HA exceptions and initial coordinator reads are awaited. Missing firmware/hardware values do not prevent setup. |
 | `unique-config-entry` | Code review and duplicate tests pass | Checks include device ID, MAC and identities configured as children; duplicate tests assert aborted flows. |
 
@@ -33,8 +33,8 @@ The current inventory has **20 Bronze rules: 16 applicable rules and 4 justified
 
 ## Automated enforcement
 
-- Full suite: **391 tests**, with **93.35%** overall statement/branch coverage in the stable-HA baseline.
-- Config flow, coordinator and shared entity: complete statement/branch coverage. The dedicated config-flow gate is mandatory in CI.
+- Full suite: **409 tests**, with **94.23%** overall statement/branch coverage. The separately run library suite has **141 tests**.
+- Config flow: complete statement/branch coverage. The dedicated config-flow gate is mandatory in CI.
 - Overall coverage floor: 90%; strict mypy, pylint and inherited Ruff checks run through pre-commit.
 - `scripts/check_quality_baseline.py` checks the Bronze inventory, exception reasons, metadata versions, icons, bundled translations, public documentation and local links. This checks artifacts, not behavioral compliance by itself.
 - HACS Action and hassfest run without ignored checks. Successful baseline runs: [HACS/hassfest](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47351699873), [quality](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47351699400). Revalidate changed artifacts rather than treating those historical runs as validation of new work.
@@ -45,7 +45,7 @@ The initial README was a migration stub, and the imported Core page contained we
 
 ## Still outside this result
 
-The owner confirmed installation through Marketplace from `main` at commit `f021190`; packaged translations/images and the pinned dependency were inspected. Candidate 0.1.0b2 has passed [quality](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412605) and [HACS/hassfest](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412602). On December 7, 2026, the owner confirmed physical-device tests and authorized stable release preparation/publication. No per-model/firmware test matrix was supplied. Candidate update/restart/removal and detailed [Zeroconf evidence](https://github.com/zentralySAU/zentraly-homeassistant/issues/2) are not inferred from that general confirmation. Catalog admission remains pending. See the [release checklist](releases.md). An isolated stable lab and successful configuration validation do not replace those checks. Higher-tier `done` entries are inherited; this audit does not certify Silver, Gold or Platinum.
+The owner confirmed installation through Marketplace from `main` at commit `f021190`; packaged translations/images and the pinned dependency were inspected. Candidate 0.1.0b2 has passed [quality](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412605) and [HACS/hassfest](https://github.com/zentralySAU/zentraly-homeassistant/actions/runs/47381412602). On December 7, 2026, the owner confirmed physical-device tests and authorized stable release preparation/publication. No per-model/firmware test matrix was supplied. Candidate update/restart/removal and detailed [Zeroconf evidence](https://github.com/zentralySAU/zentraly-homeassistant/issues/2) are not inferred from that general confirmation. Release 0.1.0 is published and the catalog accepted Zentraly. Record the expanded release and its check results separately from the 0.1.0 evidence. See the [release checklist](releases.md). An isolated stable lab and successful configuration validation do not replace those checks. Higher-tier `done` entries are inherited; this audit does not certify Silver, Gold or Platinum.
 
 ## References
 
