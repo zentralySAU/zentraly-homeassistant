@@ -50,6 +50,9 @@ class ZentralyUpdateCoordinator(DataUpdateCoordinator[dict[tuple[int, Enum], Any
         self._connected = asyncio.Event()
         self._initial_refresh_complete = False
         self._subscribed = False
+        self._attribute_dependencies: tuple[Any, ...] = ()
+        self._attribute_refresh_pending = False
+        self._attribute_refresh_task: asyncio.Task[None] | None = None
         self._enabled: dict[tuple[int, Enum], Callable[[], bool]] = {}
         self._enabled_state: dict[tuple[int, Enum], bool] = {}
         if entry is not None:
@@ -60,6 +63,10 @@ class ZentralyUpdateCoordinator(DataUpdateCoordinator[dict[tuple[int, Enum], Any
         """Own subscriptions once for all entities of this physical device."""
         if self._subscribed:
             return
+        if self.device.attribute_api is not None:
+            self._subscriptions.append(
+                self.device.attribute_api.subscribe(self._async_attributes_changed)
+            )
         self._subscribed = True
         self._subscriptions.extend(
             (
@@ -71,11 +78,41 @@ class ZentralyUpdateCoordinator(DataUpdateCoordinator[dict[tuple[int, Enum], Any
         )
 
     @callback
+    def _async_attributes_changed(self) -> None:
+        """Update projections immediately and fill newly enabled fields once."""
+        api = self.device.attribute_api
+        if api is None:
+            return
+        dependencies = tuple(api.values.get(key) for key in sorted(api.prerequisites))
+        mode_changed = dependencies != self._attribute_dependencies
+        self._attribute_dependencies = dependencies
+        self.async_update_listeners()
+        if mode_changed and self._initial_refresh_complete and self.device.connected:
+            self._attribute_refresh_pending = True
+            if (
+                self._attribute_refresh_task is None
+                or self._attribute_refresh_task.done()
+            ):
+                self._attribute_refresh_task = self._create_task(
+                    self._async_refresh_attribute_dependencies(),
+                    f"Refresh enabled Zentraly fields: {self.device.device_id}",
+                )
+
+    async def _async_refresh_attribute_dependencies(self) -> None:
+        api = self.device.attribute_api
+        if api is not None:
+            while self._attribute_refresh_pending and self.device.connected:
+                self._attribute_refresh_pending = False
+                await api.refresh(read_prerequisites=False)
+
+    @callback
     def async_unsubscribe(self) -> None:
         """Release report and connection listeners symmetrically."""
         for unsubscribe in self._subscriptions:
             unsubscribe()
         self._subscriptions.clear()
+        if self._attribute_refresh_task is not None:
+            self._attribute_refresh_task.cancel()
         self._subscribed = False
 
     @override
@@ -225,6 +262,10 @@ class ZentralyUpdateCoordinator(DataUpdateCoordinator[dict[tuple[int, Enum], Any
                     translation_key="setup_cannot_connect",
                     translation_placeholders={"device_id": self.device.device_id},
                 )
+            return self.data
+        if self.device.attribute_api is not None:
+            await self.device.attribute_api.refresh()
+            self._initial_refresh_complete = True
             return self.data
         data = await self._async_read()
         self._initial_refresh_complete = True

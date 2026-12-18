@@ -3,14 +3,15 @@
 from functools import partial
 from typing import Any, override
 
-from homeassistant.components.switch import SwitchEntity
+from homeassistant.components.switch import SwitchDeviceClass, SwitchEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from zentraly import SwitchCapability, ZentralySwitchApi
+from zentraly import DeviceModel, SwitchCapability, ZentralySwitchApi
 
 from .actions import translate_action_errors
+from .attribute_entities import add_attribute_entities
 from .const import DOMAIN
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api, read_api_value
@@ -113,6 +114,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly switch entities."""
+    add_attribute_entities(entry, "switch", async_add_entities)
 
     parent_entities = _create_switch_entities(
         entry.runtime_data.device,
@@ -170,6 +172,11 @@ class ZentralySwitch(ZentralyEntity, SwitchEntity):
 
         self._attr_unique_id = f"{device.device_id}_{capability.value}"
         self._attr_translation_key = capability.value
+        if capability is SwitchCapability.POWER and device.device_model in (
+            DeviceModel.ZTEIM,
+            DeviceModel.ZTEIE,
+        ):
+            self._attr_device_class = SwitchDeviceClass.OUTLET
         if channel is not None:
             self._attr_unique_id += f"_channel_{channel}"
             self._attr_translation_key += "_channel"

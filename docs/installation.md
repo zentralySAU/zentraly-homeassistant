@@ -3,10 +3,9 @@
 ## Requirements
 
 - Home Assistant 2026.12.0 or newer. Automated compatibility is measured against 2026.12.0; physical-device results are tracked separately.
-- A supported [Zentraly model](devices.md), powered and provisioned through the Zentraly app from the Google Play Store or Apple App Store.
-- A direct-network device connected to the local network and reachable from the HA host. For a child, configure and reach its supported parent first.
-- Third-party connections enabled in the device's advanced settings in the Zentraly app.
-- The device ID and device password from **About device** in that app. The password is not the Zentraly account password.
+- A supported [Zentraly model](devices.md) that's powered on and already set up in the Zentraly app.
+- The device and Home Assistant on the same local network. For a child device, its parent connects to that network and must be configured in Home Assistant first.
+- The device ID and device password shown under **Device information** in the Zentraly app.
 - Network access from HA to the parent's local WebSocket service on TCP port 80. Discovery uses mDNS; multicast visibility depends on the network. Manual setup supports IPv4 only.
 - Internet access during installation to download the integration and its pinned PyPI dependency. Normal device communication is local.
 
@@ -14,29 +13,16 @@ Do not load a development Core copy and this custom component with the same `zen
 
 ## Install through Marketplace
 
-Install stable release **0.1.0**. Prereleases do not need to be enabled.
+1. Open **Settings > Marketplace** as an administrator.
+2. Search for **Zentraly**, open its listing, and install the stable release.
+3. Restart Home Assistant if prompted.
+4. Open **Settings > Devices & services** to add a device through one of the paths below.
 
-1. Open **Settings > Marketplace** as an administrator and accept its initial notice if prompted.
-2. Add `https://github.com/zentralySAU/zentraly-homeassistant` as a custom repository with category **Integration**. Until catalog admission, Zentraly may not appear in ordinary catalog search.
-3. Open the repository and install the approved version. Enable prereleases only when testing a designated candidate.
-4. Restart HA if it requests it. A first config-flow installation normally loads without a restart; updates of loaded integrations can require one.
-5. Open **Settings > Devices & services > Add integration**, choose **Zentraly**, and follow one of the paths below.
-
-### GitHub connection and catalog status
-
-Until Zentraly is included in the shared catalog, adding this custom repository requires connecting GitHub to Marketplace. Its device sign-in code authorizes that connection; it is not device authentication or approval of Zentraly. Never enter your Zentraly device password into GitHub.
-
-After catalog inclusion, browsing, installing and updating catalog content do not require a GitHub connection. Marketplace automatically recognizes an already installed custom repository when it becomes a catalog entry; reinstallation is not required. See [Marketplace's GitHub connection documentation](https://www.home-assistant.io/integrations/marketplace/#connecting-github).
-
-### Select the intended version
-
-Select the stable release **0.1.0** and confirm the installed version on the repository page. Use a designated prerelease only when testing a future candidate; the default branch is not a substitute for a release.
-
-Repository publication and catalog admission are separate: a published stable release can be installed by URL while catalog review is pending.
+Zentraly is listed in the shared catalog. Catalog installation works without connecting a GitHub account. You can also [open Zentraly directly in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=zentralySAU&repository=zentraly-homeassistant&category=integration). For models and features by version, see the [published releases](https://github.com/zentralySAU/zentraly-homeassistant/releases).
 
 ## Add a discovered device
 
-After the integration is installed, check **Settings > Devices & services > Discovered**. If a supported device appears, select **Configure**, enter the device password and submit. The integration verifies connectivity and authentication before creating an entry. Discovery before installation must not be assumed.
+After the integration is installed, check **Settings > Devices & services > Discovered**. If a supported device appears, select **Configure**, enter the device password and submit. Discovery shows the commercial model alongside the device ID. Zentraly verifies connectivity and authentication before creating an entry. If a form rejects your input, correct the highlighted field and submit again. The values you entered stay in the form, and the password field remains masked.
 
 The password must contain exactly six ASCII letters/digits, without symbols. Letters are converted to uppercase before authentication and saving.
 
@@ -47,7 +33,7 @@ The password must contain exactly six ASCII letters/digits, without symbols. Let
 3. Submit the form. The integration connects on port 80, checks authentication and reads the MAC address.
 4. Complete HA's device naming/area dialog if offered.
 
-Hostnames, URLs and IPv6 addresses are not supported by this form. Only supported direct-network models can be added this way. An already configured device ID or MAC is rejected; a pending discovery does not block manual setup. Reading the device ID through a protocol command is a pending improvement, so successful MAC/password validation must not be described as command-based ID verification.
+Hostnames, URLs and IPv6 addresses are not supported by this form. Use this method when the device was set up directly on the network in the Zentraly app. If a dual-role model was paired with a gateway in the app, add it as a child of that gateway in Home Assistant. An already configured device ID or MAC is rejected; a pending discovery does not block manual setup. Reading the device ID through a protocol command is a pending improvement, so successful MAC/password validation must not be described as command-based ID verification.
 
 ## Add a child
 
@@ -57,12 +43,12 @@ Hostnames, URLs and IPv6 addresses are not supported by this form. Only supporte
 2. Add **Zentraly**. If HA asks, choose **Configure another instance of Zentraly**.
 3. Choose **Add a child device**, then select an available parent. Only compatible loaded parents with capacity are offered.
 4. Enter the child's device ID and MAC address, not the parent's MAC.
-5. Submit. The integration validates the child through the parent and creates a subentry of the existing parent entry.
+5. Submit. The integration validates the identity and creates a subentry under the parent. ZT children must answer a read through the parent. OE sensors accept no reads, so their state appears after the first report.
 6. Optionally change its name and area, then select **Finish**. Closing the optional form keeps the added child and discards unsaved name/area edits.
 
 The child MAC may have 12 or 16 hexadecimal digits; keep all digits. Colons or hyphens are accepted. Children share the parent's network connection and do not need a separate IP address or password. The parent entry's **Add device** action, where available, follows the same validation.
 
-The child area selector currently lists existing areas. Create a new area through **Settings > Areas, labels & zones** first if needed. Its dialog differs from HA's native parent naming dialog.
+If validation fails, the form keeps the device ID and MAC so you can correct them. This applies to both the Zentraly setup menu and the parent entry’s **Add device** action. The child area selector lists existing areas. Create a new area through **Settings > Areas, labels & zones** first if needed. Its dialog differs from HA's native parent naming dialog.
 
 ## Change a device IP address
 

@@ -146,7 +146,7 @@ async def test_setup_parent_device(
     assert parent_device is not None
     assert parent_device.manufacturer == "Zentraly"
     assert parent_device.model == "Termostato Inalámbrico Wi-Fi"
-    assert parent_device.model_id == "ZTTIN"
+    assert parent_device.model_id == "ZTTIN · 10001880"
     assert parent_device.name == PARENT_DEVICE_ID
     assert parent_device.serial_number == PARENT_DEVICE_ID
     assert (
@@ -284,7 +284,7 @@ async def test_setup_parent_with_child(
 
     assert parent_device.manufacturer == "Zentraly"
     assert parent_device.model == "Termostato Inalámbrico Wi-Fi"
-    assert parent_device.model_id == "ZTTIN"
+    assert parent_device.model_id == "ZTTIN · 10001880"
     assert parent_device.name == PARENT_DEVICE_ID
     assert parent_device.serial_number == PARENT_DEVICE_ID
     assert (
@@ -293,8 +293,8 @@ async def test_setup_parent_with_child(
     ) in parent_device.connections
 
     assert child_device.manufacturer == "Zentraly"
-    assert child_device.model == "Boiler Inalámbrico"
-    assert child_device.model_id == "ZTBIN"
+    assert child_device.model == "Extensión de Caldera Inalámbrica Wi-Fi"
+    assert child_device.model_id == "ZTBIN · 10001880"
     assert child_device.name == CHILD_DEVICE_ID
     assert child_device.serial_number == CHILD_DEVICE_ID
     assert (
@@ -389,8 +389,8 @@ async def test_setup_zteim_device(
 
     assert registry_device is not None
     assert registry_device.manufacturer == "Zentraly"
-    assert registry_device.model == "Enchufe zentraly mini"
-    assert registry_device.model_id == "ZTEIM"
+    assert registry_device.model == "Enchufe Mini Wi-Fi"
+    assert registry_device.model_id == "ZTEIM · 10002025"
     assert registry_device.name == ZTEIM_DEVICE_ID
     assert registry_device.serial_number == ZTEIM_DEVICE_ID
     assert (

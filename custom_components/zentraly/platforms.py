@@ -2,6 +2,7 @@
 
 from homeassistant.const import Platform
 from zentraly import (
+    AttributeCommands,
     BinarySensorCapability,
     ButtonCapability,
     ClimateCapability,
@@ -20,7 +21,13 @@ def get_device_platforms(device_id: str) -> frozenset[Platform]:
     model = get_device_model(device_id)
     if model is DeviceModel.UNKNOWN:
         return frozenset()
-    capabilities = get_device_commands(model).capabilities
+    commands = get_device_commands(model)
+    if isinstance(commands, AttributeCommands):
+        platforms = {Platform(field.platform) for field in commands.attributes}
+        if commands.reads_device_info:
+            platforms.add(Platform.BUTTON)
+        return frozenset(platforms)
+    capabilities = commands.capabilities
     return frozenset({Platform.BUTTON}) | frozenset(
         platform
         for capability_type, platform in (

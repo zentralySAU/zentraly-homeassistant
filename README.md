@@ -1,45 +1,53 @@
 # Zentraly for Home Assistant
 
-Control supported thermostats, boiler modules, a radiator, smart plugs, switches and gateways from [Zentraly](https://zentraly.com). Zentraly manufactures smart-home devices for heating, lighting and electrical control.
+Control [Zentraly](https://zentraly.com/) thermostats, boiler modules, smart plugs, dimmers, roller shades, irrigation valves, and other supported devices from Home Assistant. View readings on your dashboard and use device states and controls in automations. Communication runs locally on your network without a Zentraly cloud account in Home Assistant.
 
-The integration communicates locally over WebSocket using the open-source [zentraly Python library](https://github.com/zentralySAU/zentraly-python), pinned to **0.4.1**. Home Assistant does not use a Zentraly cloud account to control the devices. Initial device provisioning and the device password are managed in the Zentraly app.
+## Install Zentraly
 
-## Status and compatibility
-
-**0.1.0** is the first stable release. The owner confirmed physical-device testing on December 7, 2026. Catalog inclusion is pending; install through the repository link below in the meantime. The supported automated baseline is **Home Assistant 2026.12.0**, Python 3.14.2 or newer. The integration version is independent of the Python library version.
-
-The complete integration and 391 tests were imported from the Core development fork. All seven platforms are retained: binary sensor, button, climate, number, select, sensor and switch. Support depends on the model. The integration is maintained by zentralySAU and is a community/custom integration, not an integration shipped or certified by Home Assistant.
-
-## Install and configure
-
-Read the [installation and removal guide](docs/installation.md) for prerequisites, Marketplace installation, discovery, manual IP setup, child devices, password recovery, IP changes and removal.
+Requires **Home Assistant 2026.12.0 or later**.
 
 <!-- ha-marketplace:exclude-start -->
-Add this repository as an **Integration** in Home Assistant Marketplace and select the stable release **0.1.0**:
+Open **Settings > Marketplace**, search for **Zentraly**, and select **Install**.
 
 [![Open Zentraly in Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=zentralySAU&repository=zentraly-homeassistant&category=integration)
-
-After installation, add **Zentraly** from **Settings > Devices & services > Add integration**.
 <!-- ha-marketplace:exclude-end -->
 
-## Supported devices and operation
+Restart Home Assistant if prompted, then add your devices under **Settings > Devices & services**.
 
-- [Supported models, parent/child combinations and features](docs/devices.md).
-- [State updates, actions, limitations and troubleshooting](docs/operation.md).
-- [Internal Bronze quality audit](docs/bronze-audit.md) and [quality policy](docs/quality.md).
-- [Development and automated checks](docs/testing.md).
-- [Release preparation and catalog submission](docs/releases.md).
+## Add your devices
 
-## Support
+### Before you begin
 
-Report problems in this repository's [issue tracker](https://github.com/zentralySAU/zentraly-homeassistant/issues). Include HA/integration/library versions, device model, setup method and reproduction steps. Remove passwords and private network/device identifiers from logs before sharing them. See the [troubleshooting guide](docs/operation.md#troubleshooting) first.
+- Set up the device in the Zentraly app.
+- Connect the device to the same local network as Home Assistant. For a child device, connect its parent to that network.
 
-## Development
+Open **Device information** in the Zentraly app to find the device ID and six-character device password.
 
-Use `script/setup` to prepare an isolated `.venv`; it prevents this multi-checkout workspace from reusing the Core environment. Run `UV_PROJECT_ENVIRONMENT=.venv uv run --no-sync pytest` and `UV_PROJECT_ENVIRONMENT=.venv uv run --no-sync prek run --all-files`.
+### Add a device discovered on your network
 
-The quality workflow enforces the full test suite, overall coverage of at least 90%, complete configuration-flow statement/branch coverage and strict mypy. HACS and hassfest run separately without ignored checks. Bronze is our minimum internal baseline; custom integrations do not receive an official Bronze tier.
+Under **Discovered** in **Devices & services**, select your Zentraly device and enter its device password. Supported direct-network devices are discovered automatically when Home Assistant can receive their local discovery announcements.
+
+### Add a device by IP address
+
+Select **Add integration > Zentraly > Add a device by IP address**. Enter the device's local IPv4 address, its full device ID, and its device password.
+
+### Add a child device
+
+1. Pair the child with its compatible gateway or thermostat following the instructions for your model.
+2. Add the parent to Home Assistant first.
+3. Select **Add integration > Zentraly > Add a child device**, then choose the parent. If Home Assistant first shows **Configure another instance of Zentraly**, select it to open the setup menu.
+4. Enter the **child's device ID and MAC address**. Keep all 12 or 16 hexadecimal digits of the MAC address. You can assign a name and area after adding it.
+
+## Supported devices
+
+See the [full model list](docs/devices.md#models) for product codes and setup methods, and the [device features](docs/devices.md#supported-functionality) for available controls and readings.
+
+## Help and support
+
+- Visit the [Zentraly website](https://zentraly.com/) for product information and help setting up devices in the Zentraly app.
+- See the [setup guide](docs/installation.md#add-a-discovered-device) for password changes, IP changes, and device removal.
+- For Home Assistant integration help, see [troubleshooting](docs/operation.md#troubleshooting) or [report an issue](https://github.com/zentralySAU/zentraly-homeassistant/issues). Include your device model and Home Assistant and integration versions.
 
 ## License
 
-Apache-2.0. This integration retains code developed in the Zentraly fork of Home Assistant Core. See [LICENSE](LICENSE).
+[Apache 2.0](LICENSE). This integration retains code developed in the Zentraly fork of Home Assistant Core.

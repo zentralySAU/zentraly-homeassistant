@@ -42,6 +42,7 @@ from zentraly import (
     supports_child_devices,
     supports_zeroconf_setup,
 )
+from zentraly.devices.catalog import get_device_definition
 
 from .const import DOMAIN
 from .models import ZentralyConfigEntry
@@ -196,6 +197,20 @@ def _device_id_is_configured(
     return False
 
 
+def _child_is_configured(
+    entries: list[ZentralyConfigEntry], device_id: str, mac: str
+) -> bool:
+    """Reject duplicate IDs or addresses before attaching a child."""
+    if _device_id_is_configured(entries, device_id):
+        return True
+    return any(
+        str(data.get(CONF_MAC, "")).strip().lower().replace(":", "").replace("-", "")
+        == mac
+        for entry in entries
+        for data in (entry.data, *(child.data for child in entry.subentries.values()))
+    )
+
+
 def _child_limit_reached(
     entry: ZentralyConfigEntry,
     parent_device_id: str,
@@ -252,7 +267,7 @@ async def _async_validate_child(
         return {}, {"base": "unsupported_device"}
     if not is_allowed_child_device(entry.data[CONF_DEVICE_ID], device_id):
         return {}, {"base": "unsupported_child"}
-    if _device_id_is_configured(hass.config_entries.async_entries(DOMAIN), device_id):
+    if _child_is_configured(hass.config_entries.async_entries(DOMAIN), device_id, mac):
         return {}, {"base": "already_configured"}
     try:
         await entry.runtime_data.api.async_validate_child_device(device_id, mac)
@@ -306,7 +321,8 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
 
         device_id = discovery_info.name.split(".")[0]
 
-        if not supports_zeroconf_setup(device_id):
+        definition = get_device_definition(device_id)
+        if definition is None or not definition["supports_zeroconf"]:
             return self.async_abort(reason="unsupported_device")
 
         entries = self.hass.config_entries.async_entries(DOMAIN)
@@ -321,13 +337,9 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
         self.data[CONF_PORT] = discovery_info.port
         self.data[CONF_DEVICE_ID] = device_id
 
-        self.context.update(
-            {
-                "title_placeholders": {
-                    "name": device_id,
-                }
-            }
-        )
+        self.context["title_placeholders"] = {
+            "name": f"{definition['commercial_name']} ({device_id})"
+        }
 
         _LOGGER.debug(
             "Zentraly device discovered: %s at %s:%s",
@@ -407,7 +419,9 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="auth",
-            data_schema=PASSWORD_SCHEMA,
+            data_schema=self.add_suggested_values_to_schema(
+                PASSWORD_SCHEMA, user_input
+            ),
             errors=errors,
             description_placeholders=self.context["title_placeholders"],
         )
@@ -547,7 +561,9 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
                     return self.async_create_entry(title=device_id, data=self.data)
 
         return self.async_show_form(
-            step_id="manual", data_schema=MANUAL_SCHEMA, errors=errors
+            step_id="manual",
+            data_schema=self.add_suggested_values_to_schema(MANUAL_SCHEMA, user_input),
+            errors=errors,
         )
 
     async def async_step_parent(
@@ -621,8 +637,10 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
                     return self.async_abort(reason="parent_unavailable")
                 if error := _parent_error(entry):
                     return self.async_abort(reason=error)
-                if _device_id_is_configured(
-                    self.hass.config_entries.async_entries(DOMAIN), data[CONF_DEVICE_ID]
+                if _child_is_configured(
+                    self.hass.config_entries.async_entries(DOMAIN),
+                    data[CONF_DEVICE_ID],
+                    data[CONF_MAC],
                 ):
                     errors["base"] = "already_configured"
                 else:
@@ -631,7 +649,9 @@ class ZentralyConfigFlow(HAConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="child",
-            data_schema=CHILD_DEVICE_SCHEMA,
+            data_schema=self.add_suggested_values_to_schema(
+                CHILD_DEVICE_SCHEMA, user_input
+            ),
             errors=errors,
             description_placeholders={"parent": entry.title},
         )
@@ -698,8 +718,10 @@ class ZentralyDeviceSubentryFlow(ConfigSubentryFlow):
                     return self.async_abort(reason="parent_unavailable")
                 if error := _parent_error(entry):
                     return self.async_abort(reason=error)
-                if _device_id_is_configured(
-                    self.hass.config_entries.async_entries(DOMAIN), data[CONF_DEVICE_ID]
+                if _child_is_configured(
+                    self.hass.config_entries.async_entries(DOMAIN),
+                    data[CONF_DEVICE_ID],
+                    data[CONF_MAC],
                 ):
                     errors["base"] = "already_configured"
                 else:
@@ -708,7 +730,9 @@ class ZentralyDeviceSubentryFlow(ConfigSubentryFlow):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=CHILD_DEVICE_SCHEMA,
+            data_schema=self.add_suggested_values_to_schema(
+                CHILD_DEVICE_SCHEMA, user_input
+            ),
             errors=errors,
         )
 

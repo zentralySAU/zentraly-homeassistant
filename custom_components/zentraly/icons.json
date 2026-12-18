@@ -1,0 +1,32 @@
+{
+    "entity": {
+        "binary_sensor": {
+            "valve_state": {
+                "default": "mdi:valve"
+            },
+            "valve_state_channel": {
+                "default": "mdi:valve"
+            },
+            "pump_on": {
+                "default": "mdi:water-pump"
+            }
+        },
+        "switch": {
+            "dry_contact": {
+                "default": "mdi:electric-switch",
+                "state": {
+                    "on": "mdi:electric-switch-closed"
+                }
+            },
+            "power_channel": {
+                "default": "mdi:electric-switch",
+                "state": {
+                    "on": "mdi:electric-switch-closed"
+                }
+            },
+            "pump_power": {
+                "default": "mdi:water-pump"
+            }
+        }
+    }
+}

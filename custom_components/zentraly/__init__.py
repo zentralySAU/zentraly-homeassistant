@@ -25,9 +25,11 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.importlib import async_import_module
 from homeassistant.helpers.typing import Undefined
 from zentraly import (
+    AttributeCommands,
     DeviceModel,
     ZentralyApi,
     ZentralyApiError,
+    ZentralyAttributeApi,
     ZentralyAuthenticationError,
     ZentralyConnectionError,
     get_device_commands,
@@ -62,7 +64,7 @@ def create_device(
 
     commands = get_device_commands(device_model)
 
-    return ZentralyDevice(
+    device = ZentralyDevice(
         api=api,
         device_id=device_id,
         mac=mac,
@@ -70,6 +72,11 @@ def create_device(
         commands=commands,
         via_device_id=via_device_id,
     )
+    if isinstance(commands, AttributeCommands):
+        device.attribute_api = ZentralyAttributeApi(
+            device, commands, direct=via_device_id is None
+        )
+    return device
 
 
 def get_runtime_platforms(
@@ -365,6 +372,8 @@ async def async_setup_entry(
         coordinator = current.coordinator = ZentralyUpdateCoordinator(
             hass, entry, current, periodic_polling=current.supports_periodic_polling
         )
+        if current.attribute_api is not None:
+            continue
         for platform in get_device_platforms(current.device_id):
             module = await async_import_module(hass, f"{__package__}.{platform}")
             prepare = getattr(module, "prepare_coordinator", None)

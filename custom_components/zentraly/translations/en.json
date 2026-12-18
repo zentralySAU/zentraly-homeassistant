@@ -21,7 +21,7 @@
             "invalid_area": "This area no longer exists. Select another area or clear the selection.",
             "invalid_auth": "Invalid authentication",
             "invalid_device": "The child device did not return a valid response.",
-            "invalid_host": "Invalid hostname or IP address",
+            "invalid_host": "Enter a valid IPv4 address.",
             "invalid_mac": "The MAC address is invalid.",
             "invalid_password_format": "The password must contain exactly 6 letters or digits (A\u2013Z, a\u2013z, 0\u20139).",
             "parent_unavailable": "The selected parent is no longer available. Select another parent.",
@@ -69,7 +69,7 @@
             "manual": {
                 "data": {
                     "device_id": "Device ID",
-                    "host": "Host",
+                    "host": "IP address",
                     "password": "Password"
                 },
                 "data_description": {
@@ -91,7 +91,7 @@
             },
             "reconfigure": {
                 "data": {
-                    "host": "Host"
+                    "host": "IP address"
                 },
                 "data_description": {
                     "host": "The IPv4 address of the configured Zentraly device."
@@ -103,7 +103,8 @@
                 "menu_options": {
                     "manual": "Add a device by IP address",
                     "parent": "Add a child device"
-                }
+                },
+                "title": "Add Zentraly device"
             }
         }
     },
@@ -171,6 +172,24 @@
             },
             "ot_winter_mode": {
                 "name": "Winter mode"
+            },
+            "valve_state": {
+                "name": "Valve demand"
+            },
+            "valve_state_channel": {
+                "name": "Valve {channel} demand"
+            },
+            "pump_on": {
+                "name": "Pump output"
+            },
+            "output_state_channel": {
+                "name": "Output {channel} state"
+            },
+            "water_detected": {
+                "name": "Water detected"
+            },
+            "door_open": {
+                "name": "Door opening"
             }
         },
         "button": {
@@ -182,6 +201,18 @@
             },
             "reset_device": {
                 "name": "Reset device"
+            }
+        },
+        "climate": {
+            "thermostat": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "antifreeze": "Antifreeze",
+                            "on": "On"
+                        }
+                    }
+                }
             }
         },
         "number": {
@@ -217,6 +248,63 @@
             },
             "timer_off_channel": {
                 "name": "Automatic shut-off duration channel {channel}"
+            },
+            "valve_delay": {
+                "name": "Valve closing delay"
+            },
+            "pump_ignition_delay": {
+                "name": "Pump start delay"
+            },
+            "pump_shutdown_delay": {
+                "name": "Pump stop delay"
+            },
+            "minimum_brightness": {
+                "name": "Minimum brightness"
+            },
+            "automatic_valve_closure_time": {
+                "name": "Automatic closure time"
+            },
+            "low_power_limit": {
+                "name": "Low power limit"
+            },
+            "power_protection_hold_time": {
+                "name": "Power protection hold time"
+            },
+            "voltage_protection_hold_time": {
+                "name": "Voltage protection hold time"
+            },
+            "voltage_calibration": {
+                "name": "Voltage calibration"
+            },
+            "power_calibration": {
+                "name": "Power calibration"
+            },
+            "delay_between_attempts": {
+                "name": "Delay between attempts"
+            },
+            "power_on_attempts": {
+                "name": "Power-on attempts"
+            },
+            "target_temperature": {
+                "name": "Target temperature"
+            },
+            "delta_temperature": {
+                "name": "Temperature differential"
+            },
+            "delay_prioritization": {
+                "name": "Priority delay"
+            },
+            "turn_on_delay": {
+                "name": "Turn-on delay"
+            },
+            "protection_temperature": {
+                "name": "Protection temperature"
+            },
+            "comfort_temperature": {
+                "name": "Comfort temperature"
+            },
+            "antifreeze_temperature": {
+                "name": "Antifreeze temperature"
             }
         },
         "select": {
@@ -243,6 +331,30 @@
                     "manual": "Manual",
                     "off": "Off",
                     "timer": "Timer"
+                }
+            },
+            "config_boiler_output_channel": {
+                "name": "Output {channel} configuration",
+                "state": {
+                    "disabled": "Disabled",
+                    "enabled": "Enabled",
+                    "heating": "Heating",
+                    "domestic_hot_water": "Domestic hot water"
+                }
+            },
+            "display_orientation": {
+                "name": "Display orientation",
+                "state": {
+                    "normal": "Normal",
+                    "inverted": "Inverted"
+                }
+            },
+            "motor_thrust": {
+                "name": "Motor thrust",
+                "state": {
+                    "low": "Low",
+                    "medium": "Medium",
+                    "high": "High"
                 }
             }
         },
@@ -298,6 +410,43 @@
             },
             "wifi_signal_power": {
                 "name": "Wi-Fi signal power"
+            },
+            "life_time": {
+                "name": "Operating lifetime"
+            },
+            "output_time_channel": {
+                "name": "Output {channel} operating time"
+            },
+            "output_temperature_channel": {
+                "name": "Output {channel} temperature"
+            },
+            "supply_temperature": {
+                "name": "Supply temperature"
+            },
+            "return_temperature": {
+                "name": "Return temperature"
+            },
+            "target_temperature": {
+                "name": "Target temperature"
+            },
+            "daily_water_usage": {
+                "name": "Daily water usage"
+            },
+            "monthly_water_usage": {
+                "name": "Monthly water usage"
+            },
+            "operating_mode": {
+                "name": "Operating mode",
+                "state": {
+                    "off": "Off",
+                    "manual": "Manual",
+                    "auto": "Auto",
+                    "away": "Away",
+                    "slave": "Slave",
+                    "comfort": "Comfort",
+                    "antifreeze": "Antifreeze",
+                    "on": "On"
+                }
             }
         },
         "switch": {
@@ -332,7 +481,7 @@
                 "name": "Power"
             },
             "power_channel": {
-                "name": "Power channel {channel}"
+                "name": "Output {channel}"
             },
             "return_to_crono": {
                 "name": "Return to schedule"
@@ -345,6 +494,35 @@
             },
             "timer_off_enable_channel": {
                 "name": "Automatic shut-off channel {channel}"
+            },
+            "boiler_reversal_enable": {
+                "name": "Reverse boiler output"
+            },
+            "pump_reversal_enable": {
+                "name": "Reverse pump output"
+            },
+            "valve_reversal_enable_channel": {
+                "name": "Reverse valve {channel}"
+            },
+            "automatic_valve_closure": {
+                "name": "Automatic valve closure"
+            },
+            "low_power_protection": {
+                "name": "Low power protection"
+            },
+            "reverse_direction": {
+                "name": "Reverse direction"
+            },
+            "dry_contact": {
+                "name": "Dry contact"
+            },
+            "pump_power": {
+                "name": "Pump"
+            }
+        },
+        "valve": {
+            "valve_state": {
+                "name": "Valve"
             }
         }
     },

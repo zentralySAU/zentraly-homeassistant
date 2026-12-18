@@ -16,8 +16,14 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import area_registry as ar, device_registry as dr
+from homeassistant.helpers import (
+    area_registry as ar,
+    config_validation as cv,
+    device_registry as dr,
+)
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
+from homeassistant.helpers.translation import async_get_translations
+import probatio
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from zentraly import ZentralyAuthenticationError, ZentralyConnectionError
@@ -38,6 +44,23 @@ type ChildFlowState = tuple[ChildFlowManager, str, MockConfigEntry]
 type StartChildFlow = Callable[
     [MockConfigEntry], Awaitable[tuple[ChildFlowManager, str]]
 ]
+
+
+def _assert_preserved_input(
+    result: config_entries.ConfigFlowResult | config_entries.SubentryFlowResult,
+    submitted: dict[str, str],
+) -> None:
+    """Check the values sent to the frontend when it redisplays a form."""
+    fields = probatio.to_field_list(
+        result["data_schema"], custom_serializer=cv.custom_serializer
+    )
+    assert {
+        field["name"]: field["description"]["suggested_value"] for field in fields
+    } == submitted
+    for field in fields:
+        if field["name"] == CONF_PASSWORD:
+            assert field["secret"] is True
+            assert field["selector"]["text"]["type"] == "password"
 
 
 async def _async_start_child_setup(
@@ -209,18 +232,26 @@ def _parent_entry(
 
 
 @pytest.mark.parametrize(
-    ("device_id", "mac"),
+    ("device_id", "mac", "model_name"),
     [
-        (DEVICE_ID, MAC),
-        (ZTEIM_DEVICE_ID, ZTEIM_MAC),
-        pytest.param("ZTIKD0100000001", MAC, id="kinetic-dual"),
-        pytest.param("ZTIKS0100000001", MAC, id="kinetic-single"),
+        (DEVICE_ID, MAC, "Termostato Inalámbrico Wi-Fi"),
+        (ZTEIM_DEVICE_ID, ZTEIM_MAC, "Enchufe Mini Wi-Fi"),
+        pytest.param(
+            "ZTIKD0100000001", MAC, "Smart Switch Kinetic Dual Wi-Fi", id="kinetic-dual"
+        ),
+        pytest.param(
+            "ZTIKS0100000001",
+            MAC,
+            "Smart Switch Kinetic Simple Wi-Fi",
+            id="kinetic-single",
+        ),
     ],
 )
 async def test_zeroconf_auth_success(
     hass: HomeAssistant,
     device_id: str,
     mac: str,
+    model_name: str,
 ) -> None:
     """Test successful Zeroconf discovery and authentication."""
 
@@ -234,6 +265,9 @@ async def test_zeroconf_auth_success(
 
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "auth"
+    assert hass.config_entries.flow.async_get(result["flow_id"])["context"][
+        "title_placeholders"
+    ] == {"name": f"{model_name} ({device_id})"}
 
     with patch(
         "custom_components.zentraly.config_flow.ZentralyApi.async_validate_password",
@@ -258,21 +292,34 @@ async def test_zeroconf_auth_success(
     }
 
 
-async def test_zeroconf_unsupported_device(
-    hass: HomeAssistant,
-) -> None:
+@pytest.mark.parametrize("device_id", [CHILD_DEVICE_ID, "UNKNOWN0100000001"])
+async def test_zeroconf_unsupported_device(hass: HomeAssistant, device_id: str) -> None:
     """Test unsupported Zeroconf devices are ignored."""
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={"source": config_entries.SOURCE_ZEROCONF},
         data=_zeroconf_info(
-            device_id=CHILD_DEVICE_ID,
+            device_id=device_id,
         ),
     )
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "unsupported_device"
+
+
+async def test_auth_form_latin_american_spanish(hass: HomeAssistant) -> None:
+    """Use Spanish for each auth form field in the es-419 locale."""
+    translations = await async_get_translations(hass, "es-419", "config", {DOMAIN})
+    auth = "component.zentraly.config.step.auth"
+    assert translations[f"{auth}.title"] == "Autenticación"
+    assert translations[f"{auth}.data.password"] == "Contraseña"
+    assert translations[f"{auth}.description"] == (
+        "Introduce la contraseña del dispositivo Zentraly."
+    )
+    assert translations[f"{auth}.data_description.password"].startswith(
+        "La contraseña de 6 caracteres"
+    )
 
 
 async def test_invalid_auth_recovery(
@@ -293,12 +340,13 @@ async def test_invalid_auth_recovery(
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            user_input={CONF_PASSWORD: "BAD123"},
+            user_input={CONF_PASSWORD: "bad123"},
         )
 
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "auth"
     assert result["errors"] == {"base": "invalid_auth"}
+    _assert_preserved_input(result, {CONF_PASSWORD: "bad123"})
 
     with patch(
         "custom_components.zentraly.config_flow.ZentralyApi.async_validate_password",
@@ -612,6 +660,7 @@ async def test_child_device_invalid_mac(
     # child_added completes setup outside the checker's *_successful convention.
     # pylint: disable-next=home-assistant-tests-config-flow-error-recovery
     assert result["errors"] == {"base": "invalid_mac"}
+    _assert_preserved_input(result, {CONF_DEVICE_ID: CHILD_DEVICE_ID, CONF_MAC: mac})
 
     mock_validate.assert_not_awaited()
 
@@ -867,6 +916,33 @@ async def test_child_device_already_configured_as_entry(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "child_added"
+
+
+async def test_child_device_with_duplicate_mac_and_new_id(hass: HomeAssistant) -> None:
+    """Reject a second child ID using a MAC already assigned to another entry."""
+    parent_entry = _parent_entry()
+    parent_entry.add_to_hass(hass)
+    validate = AsyncMock()
+    parent_entry.runtime_data = SimpleNamespace(
+        api=SimpleNamespace(async_validate_child_device=validate)
+    )
+    MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=CHILD_DEVICE_ID,
+        data={CONF_DEVICE_ID: CHILD_DEVICE_ID, CONF_MAC: "22:33:44:55:66:77"},
+    ).add_to_hass(hass)
+
+    result = await hass.config_entries.subentries.async_init(
+        (parent_entry.entry_id, SUBENTRY_TYPE_DEVICE),
+        context={"source": config_entries.SOURCE_USER},
+    )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"],
+        {CONF_DEVICE_ID: "ZTBIN0100000022", CONF_MAC: "22-33-44-55-66-77"},
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "already_configured"}
+    validate.assert_not_awaited()
 
 
 async def test_child_flow_requires_loaded_parent(
@@ -1213,6 +1289,9 @@ async def test_picker_child_validation_recovery(hass: HomeAssistant) -> None:
     # child_added completes setup outside the checker's *_successful convention.
     # pylint: disable-next=home-assistant-tests-config-flow-error-recovery
     assert result["errors"] == {"base": "cannot_connect"}
+    _assert_preserved_input(
+        result, {CONF_DEVICE_ID: CHILD_DEVICE_ID, CONF_MAC: CHILD_MAC}
+    )
     assert not parent.subentries
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_DEVICE_ID: CHILD_DEVICE_ID, CONF_MAC: CHILD_MAC}

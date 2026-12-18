@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from zentraly import BinarySensorCapability, ZentralyBinarySensorApi
 
+from .attribute_entities import add_attribute_entities
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api, read_api_value
 from .models import ZentralyConfigEntry, ZentralyDevice
@@ -90,6 +91,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly binary sensor entities."""
+    add_attribute_entities(entry, "binary_sensor", async_add_entities)
 
     parent_entities = _create_binary_sensor_entities(
         entry.runtime_data.device,

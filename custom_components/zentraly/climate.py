@@ -19,6 +19,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from zentraly import ClimateCapability, ClimateOperationMode, ZentralyClimateApi
 
 from .actions import translate_action_errors
+from .attribute_entities import add_attribute_entities
 from .const import DOMAIN
 from .coordinator import ZentralyUpdateCoordinator
 from .entity import ZentralyEntity, get_platform_api, read_api_value
@@ -33,6 +34,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up Zentraly climate entities."""
+    add_attribute_entities(entry, "climate", async_add_entities)
 
     parent_entities = _create_climate_entities(
         entry.runtime_data.device,

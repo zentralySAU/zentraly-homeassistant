@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
-from zentraly import ZentralyApi, ZentralyDevice as LibraryDevice
+from zentraly import ZentralyApi, ZentralyAttributeApi, ZentralyDevice as LibraryDevice
 
 from .const import DOMAIN
 
@@ -20,6 +20,7 @@ class ZentralyDevice(LibraryDevice):
     """Adapt a library device to Home Assistant's device registry."""
 
     via_device_id: str | None = None
+    attribute_api: ZentralyAttributeApi | None = field(default=None, repr=False)
     coordinator: ZentralyUpdateCoordinator | None = field(default=None, repr=False)
 
     @property
@@ -41,7 +42,7 @@ class ZentralyDevice(LibraryDevice):
             },
             manufacturer="Zentraly",
             model=self.model,
-            model_id=self.device_model.name,
+            model_id=f"{self.device_model.name} · {' | '.join(self.product_codes)}",
             name=self.device_id,
             serial_number=self.device_id,
             configuration_url=self.configuration_url,
